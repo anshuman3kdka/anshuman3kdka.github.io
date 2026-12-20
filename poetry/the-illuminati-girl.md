@@ -2,6 +2,7 @@
 title: The Illuminati Girl
 author: Anshuman3kdka
 eyebrow: on new love
+published: false
 ---
 [Verse 1]  
 I'm bad at this, as you'll now see,  

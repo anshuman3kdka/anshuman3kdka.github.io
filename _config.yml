@@ -1,4 +1,4 @@
-url: "https://www.anshuman3kdka.in"
+url: "https://anshuman3kdka.in"
 permalink: pretty
 
 defaults:
@@ -52,3 +52,7 @@ exclude:
   - README.md
   - implementation_plan.md
   - admin/README.md
+  - docs
+  - reports
+  - FULL-AUDIT-REPORT.md
+  - ACTION-PLAN.md

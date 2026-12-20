@@ -2,6 +2,7 @@
 title: Another Poet
 author: Anshuman3kdka
 eyebrow: on ruinous devotion
+published: false
 ---
 The morrow’s lark, the midnight dark,  
 The hue of noon, the evening’s moon,  

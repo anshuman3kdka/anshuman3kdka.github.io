@@ -6,6 +6,7 @@ noindex: false
 draft: false
 featured: false
 publish_date: 2026-05-02
+published: false
 ---
 In around sixty to seventy years, the last human would die. Then it would result in the other fauna reclaiming their land. But until then Ansh can walk the earth, like Adam but without Eve.
 

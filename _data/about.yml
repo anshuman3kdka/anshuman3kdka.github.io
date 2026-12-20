@@ -1,51 +1,51 @@
 # Every word, image, desk note, and elastic block on /about/.
 portrait_image: /assets/uploads/img-20260218-133159763-1-1.webp
-portrait_alt: Portrait of Anshuman Pandey
+portrait_alt: Portrait of Anshuman Pandey, freelance video editor and writer in Delhi
 portrait_caption: Anshuman Pandey
-hero_title: Student writer, archive-builder, and occasional vibe-coder.
+hero_title: Freelance video editor by trade, writer by instinct, occasional vibe-coder.
 bio: |-
-  Words come out of me now and then. Not always planned — some stretch into essays that pull apart why mainstream stories collapse under their own weight. Others take shape as poems, handed to individuals who might never earn such attention.
+  I edit short-form video for founders, educators, and creators who want talking heads, Instagram Reels, YouTube Shorts, and LinkedIn clips that hold attention without feeling loud or disposable. Most of that work lives in the details people only notice when they're missing: tight opening hooks, pacing that breathes, dynamic captions that read cleanly on a phone, purposeful B-roll, light motion graphics, and sound design that carries a cut.
 
-  I’m Anshuman Pandey — a B.Com (Hons) student at Sri Venkateswara College, University of Delhi — writing regularly and always circling back to questions about storytelling: its mechanics, its failures, and the strange balance between irony and honesty.
+  Editing and writing turned out to be the same craft in two different timelines. You start with too much material, cut everything that stalls, keep the rhythm honest, and trust the person on the other side of the screen. That is why the rest of this site is a literary reading room — essays that pull apart why stories collapse under their own weight, alongside poems and short fiction.
 
-  Writing has taken me through student protests, made-up futures where everyone suffers, love treated like a business deal, and deities crafted simply so someone else gets blamed when life goes wrong.
+  I’m Anshuman Pandey, a B.Com (Hons) student at Sri Venkateswara College, University of Delhi, based in Delhi and working remotely with clients everywhere. Vibe-coding sits quietly as a side hobby — mostly building this portfolio, tinkering with search and ambient audio, and pressing buttons until something sensible happens.
 
 actions:
-  - label: Open Resume
-    url: /resume/
+  - label: Video editing & scope
+    url: /video-editing/
     style: primary
-  - label: Send a note
+  - label: Send a brief
     url: /contact/
     style: ghost
-  - label: Reading List
-    url: /reading/
+  - label: Open Resume
+    url: /resume/
     style: ghost
 
 desk_section:
   enabled: true
   title: Currently on the desk
-  lead: Pinned notes on what I am writing, learning, and open to collaborating on.
+  lead: What I take on for clients, what I write, and what I tinker with between lectures.
   items:
-    - title: Portfolio archive
-      description: A growing home for poems, prose, essays, projects, and experiments that would otherwise be scattered everywhere.
-      tag: Writing
-      url: ""
+    - title: Freelance Video Editing
+      description: All-in-one editing stack for founder videos, talking heads, Instagram Reels, YouTube Shorts, and LinkedIn clips — focused on retention, pacing, motion graphics, captions, and sound design (not VFX-heavy cinema).
+      tag: Main trade
+      url: /video-editing/
+    - title: Writing & Creative Archive
+      description: Essays, poetry, and short prose. Currently being curated in private as individual pieces move through review.
+      tag: Identity
+      url: /creative/?tab=writing
     - title: B.Com (Hons) student
-      description: Studying at Sri Venkateswara College (DU) while building writing, research, web, and communication skills in public.
+      description: Studying at Sri Venkateswara College, University of Delhi, while working on remote editing briefs and writing in parallel.
       tag: Learning
       url: ""
-    - title: Open to collaborations
-      description: Available for writing, editing, blogging, ghostwriting, and projects where words need structure and personality.
-      tag: Work
-      url: /contact/
-    - title: Achievements & competitions
-      description: Notes from inter-college writing events across Delhi University.
-      tag: Milestones
-      url: /achievements/
-    - title: Certificates & coursework
-      description: Completed programs and study notes recorded in one shelf.
+    - title: Vibe-coded side builds
+      description: Small web experiments, this portfolio's custom shell, and tooling built out of curiosity rather than a grand software career plan.
+      tag: Side hobby
+      url: /projects/
+    - title: Achievements & Certificates
+      description: Inter-college creative writing competitions and coursework records kept neatly on the shelf.
       tag: Records
-      url: /certificates/
+      url: /achievements/
 
 # Elastic placeholder blocks (videos, galleries, quotes, notes, embeds, CTAs).
 extra_blocks: []

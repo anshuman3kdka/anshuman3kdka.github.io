@@ -1,0 +1,326 @@
+{%- comment -%}
+  Server-rendered JSON-LD @graph structured data.
+  Rendered only when page is public (skipped for draft: true and published: false).
+  JSON-LD only, truthful data only.
+{%- endcomment -%}
+{%- assign s_draft = page.draft | append: '' | downcase -%}
+{%- assign s_pub = page.published | append: '' | downcase -%}
+{%- assign s_noindex = page.noindex | append: '' | downcase -%}
+{%- if page.draft != true and s_draft != 'true' and page.published != false and s_pub != 'false' and s_noindex != 'true' and include.is_future != true -%}
+  {%- assign s_base = include.site_base | default: site.url | default: 'https://anshuman3kdka.in' | strip -%}
+  {%- assign s_url = include.canonical_url | default: s_base -%}
+  {%- assign s_title = include.meta_title | default: page.seo_title | default: page.title | default: site.data.site.site_title | default: 'Anshuman3kdka' -%}
+  {%- assign s_desc = include.meta_description | default: page.description | default: site.data.site.site_description -%}
+  {%- assign s_img = include.social_image_url | default: '' -%}
+  {%- assign s_site_name = site.data.site.site_title | default: 'Anshuman3kdka' -%}
+  {%- assign s_email = site.data.site.contact_email | default: '' -%}
+  {%- assign s_person_id = s_base | append: '/#person' -%}
+  {%- assign s_website_id = s_base | append: '/#website' -%}
+  {%- assign s_service_id = s_base | append: '/video-editing/#service' -%}
+  {%- assign s_page_id = s_url | append: '#webpage' -%}
+
+  {%- assign s_same_as = '' | split: '' -%}
+  {%- if site.data.site.social_links -%}
+    {%- for soc in site.data.site.social_links -%}
+      {%- assign soc_url = soc.url | default: '' | strip -%}
+      {%- if soc_url contains '://' -%}
+        {%- assign s_same_as = s_same_as | push: soc_url -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- assign s_portrait = site.data.about.portrait_image | default: site.data.site.social_image | default: '' | strip -%}
+  {%- assign s_portrait_url = '' -%}
+  {%- if s_portrait != '' -%}
+    {%- if s_portrait contains '://' -%}
+      {%- assign s_portrait_url = s_portrait -%}
+    {%- else -%}
+      {%- assign sp_first = s_portrait | slice: 0, 1 -%}
+      {%- if sp_first != '/' -%}{%- assign s_portrait = '/' | append: s_portrait -%}{%- endif -%}
+      {%- assign s_portrait_url = s_base | append: s_portrait -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign s_page_url = page.url | default: '/' -%}
+  {%- assign s_is_home = false -%}
+  {%- if s_page_url == '/' or s_page_url == '/index.html' -%}{%- assign s_is_home = true -%}{%- endif -%}
+
+  {%- assign s_section_slug = '' -%}
+  {%- assign s_section_label = '' -%}
+  {%- if page.name != 'index.md' -%}
+    {%- if page.path contains 'poetry/' -%}
+      {%- assign s_section_slug = 'poetry' -%}
+      {%- assign s_section_label = 'Poetry' -%}
+    {%- elsif page.path contains 'prose/' -%}
+      {%- assign s_section_slug = 'prose' -%}
+      {%- assign s_section_label = 'Prose' -%}
+    {%- elsif page.path contains 'essays/' -%}
+      {%- assign s_section_slug = 'essays' -%}
+      {%- assign s_section_label = 'Essays' -%}
+    {%- elsif page.path contains 'projects/' -%}
+      {%- assign s_section_slug = 'projects' -%}
+      {%- assign s_section_label = 'Projects' -%}
+    {%- elsif page.path contains 'achievements/' -%}
+      {%- assign s_section_slug = 'achievements' -%}
+      {%- assign s_section_label = 'Achievements' -%}
+    {%- elsif page.path contains 'certificates/' -%}
+      {%- assign s_section_slug = 'certificates' -%}
+      {%- assign s_section_label = 'Certificates' -%}
+    {%- elsif page.path contains 'visuals/' -%}
+      {%- assign s_section_slug = 'video-editing' -%}
+      {%- assign s_section_label = 'Video Editing' -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign s_raw_date = page.publish_date | default: page.date -%}
+  {%- assign s_has_date = false -%}
+  {%- if s_raw_date and s_raw_date != '' -%}{%- assign s_has_date = true -%}{%- endif -%}
+  {%- assign s_word_count = content | strip_html | number_of_words -%}
+
+  {%- assign s_has_video = false -%}
+  {%- assign s_vid_url = page.video_url | default: '' | strip -%}
+  {%- assign s_vid_thumb = page.video_thumbnail | default: '' | strip -%}
+  {%- if s_vid_url != '' and s_vid_thumb != '' -%}
+    {%- assign s_has_video = true -%}
+    {%- unless s_vid_url contains '://' -%}
+      {%- assign vu_first = s_vid_url | slice: 0, 1 -%}
+      {%- if vu_first != '/' -%}{%- assign s_vid_url = '/' | append: s_vid_url -%}{%- endif -%}
+      {%- assign s_vid_url = s_base | append: s_vid_url -%}
+    {%- endunless -%}
+    {%- unless s_vid_thumb contains '://' -%}
+      {%- assign vt_first = s_vid_thumb | slice: 0, 1 -%}
+      {%- if vt_first != '/' -%}{%- assign s_vid_thumb = '/' | append: s_vid_thumb -%}{%- endif -%}
+      {%- assign s_vid_thumb = s_base | append: s_vid_thumb -%}
+    {%- endunless -%}
+  {%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": {{ s_person_id | jsonify }},
+      "name": "Anshuman Pandey",
+      "alternateName": {{ s_site_name | jsonify }},
+      "jobTitle": "Freelance Video Editor & Writer",
+      "description": "Freelance video editor for founder videos, talking heads, Instagram Reels, YouTube Shorts, and LinkedIn content, plus essayist, poet, and occasional web builder based in Delhi, India.",
+      "url": {{ s_base | append: '/' | jsonify }}{% if s_portrait_url != '' %},
+      "image": {
+        "@type": "ImageObject",
+        "url": {{ s_portrait_url | jsonify }}
+      }{% endif %}{% if s_email != '' %},
+      "email": {{ 'mailto:' | append: s_email | jsonify }}{% endif %},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Delhi",
+        "addressCountry": "IN"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Sri Venkateswara College, University of Delhi"
+      },
+      "knowsAbout": [
+        "Video Editing",
+        "Short-Form Video Editing",
+        "Talking Head Editing",
+        "Founder Videos",
+        "Reels & Shorts",
+        "Motion Graphics",
+        "Creative Writing",
+        "Essays",
+        "Poetry"
+      ]{% if s_same_as.size > 0 %},
+      "sameAs": {{ s_same_as | jsonify }}{% endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ s_website_id | jsonify }},
+      "name": {{ s_site_name | jsonify }},
+      "url": {{ s_base | append: '/' | jsonify }},
+      "inLanguage": "en",
+      "publisher": { "@id": {{ s_person_id | jsonify }} }{% if s_is_home %},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": {{ s_base | append: '/search/?q={search_term_string}' | jsonify }}
+        },
+        "query-input": "required name=search_term_string"
+      }{% endif %}
+    }
+    {%- if s_is_home -%},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ s_page_id | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "name": {{ s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "isPartOf": { "@id": {{ s_website_id | jsonify }} },
+      "mainEntity": { "@id": {{ s_person_id | jsonify }} }
+    },
+    {
+      "@type": "Service",
+      "@id": {{ s_service_id | jsonify }},
+      "name": "Freelance Video Editing",
+      "serviceType": "Short-Form Video Editing & Motion Graphics",
+      "description": "Founder videos, talking-head edits, Instagram Reels, YouTube Shorts, LinkedIn founder content, dynamic captions, B-roll pacing, sound design, and hook optimization.",
+      "url": {{ s_base | append: '/video-editing/' | jsonify }},
+      "provider": { "@id": {{ s_person_id | jsonify }} },
+      "areaServed": "Worldwide"
+    }
+    {%- elsif s_page_url contains '/video-editing/' -%},
+    {
+      "@type": "CollectionPage",
+      "@id": {{ s_page_id | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "name": {{ s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "isPartOf": { "@id": {{ s_website_id | jsonify }} },
+      "about": { "@id": {{ s_service_id | jsonify }} }
+    },
+    {
+      "@type": "Service",
+      "@id": {{ s_service_id | jsonify }},
+      "name": "Freelance Video Editing",
+      "serviceType": "Short-Form Video Editing & Motion Graphics",
+      "description": "All-in-one editing stack for founders and creators: talking heads, Instagram Reels, YouTube Shorts, LinkedIn founder videos, motion graphics, dynamic captions, B-roll pacing, sound design, and hook optimization.",
+      "url": {{ s_url | jsonify }},
+      "provider": { "@id": {{ s_person_id | jsonify }} },
+      "areaServed": "Worldwide"
+    }
+    {%- elsif s_page_url contains '/about/' or s_page_url contains '/resume/' -%},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ s_page_id | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "name": {{ s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "isPartOf": { "@id": {{ s_website_id | jsonify }} },
+      "mainEntity": { "@id": {{ s_person_id | jsonify }} }
+    }
+    {%- elsif s_page_url contains '/contact/' -%},
+    {
+      "@type": "ContactPage",
+      "@id": {{ s_page_id | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "name": {{ s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "isPartOf": { "@id": {{ s_website_id | jsonify }} },
+      "about": { "@id": {{ s_person_id | jsonify }} }
+    }
+    {%- elsif page.layout == 'listing' or s_page_url == '/creative/' or s_page_url == '/reading/' -%},
+    {
+      "@type": "CollectionPage",
+      "@id": {{ s_page_id | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "name": {{ s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "isPartOf": { "@id": {{ s_website_id | jsonify }} },
+      "author": { "@id": {{ s_person_id | jsonify }} }
+    }
+    {%- elsif s_section_slug == 'essays' or s_section_slug == 'prose' -%},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ s_url | append: '#article' | jsonify }},
+      "headline": {{ page.title | default: s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ s_url | jsonify }} },
+      "author": { "@id": {{ s_person_id | jsonify }} },
+      "publisher": { "@id": {{ s_person_id | jsonify }} },
+      "inLanguage": "en"{% if s_word_count > 0 %},
+      "wordCount": {{ s_word_count }}{% endif %}{% if s_has_date %},
+      "datePublished": {{ s_raw_date | date_to_xmlschema | jsonify }}{% endif %}{% if page.last_modified_at and page.last_modified_at != '' %},
+      "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }}{% endif %}{% if s_img != '' %},
+      "image": {{ s_img | jsonify }}{% endif %},
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".reading-subtitle", ".reading-body > p:first-of-type"]
+      }
+    }
+    {%- elsif s_section_slug == 'poetry' -%},
+    {
+      "@type": "CreativeWork",
+      "@id": {{ s_url | append: '#work' | jsonify }},
+      "name": {{ page.title | default: s_title | jsonify }},
+      "genre": "Poetry",
+      "description": {{ s_desc | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "author": { "@id": {{ s_person_id | jsonify }} },
+      "inLanguage": "en"{% if s_word_count > 0 %},
+      "wordCount": {{ s_word_count }}{% endif %}{% if s_has_date %},
+      "datePublished": {{ s_raw_date | date_to_xmlschema | jsonify }}{% endif %}
+    }
+    {%- elsif s_section_slug == 'projects' -%},
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": {{ s_url | append: '#project' | jsonify }},
+      "name": {{ page.title | default: s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "author": { "@id": {{ s_person_id | jsonify }} }{% if page.repo_url and page.repo_url != '' %},
+      "codeRepository": {{ page.repo_url | jsonify }}{% endif %}{% if s_has_date %},
+      "datePublished": {{ s_raw_date | date_to_xmlschema | jsonify }}{% endif %}
+    }
+    {%- elsif s_section_slug == 'achievements' or s_section_slug == 'certificates' -%},
+    {
+      "@type": "CreativeWork",
+      "@id": {{ s_url | append: '#entry' | jsonify }},
+      "name": {{ page.title | default: s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "url": {{ s_url | jsonify }},
+      "author": { "@id": {{ s_person_id | jsonify }} }{% if s_has_date %},
+      "datePublished": {{ s_raw_date | date_to_xmlschema | jsonify }}{% endif %}
+    }
+    {%- endif -%}
+    {%- if s_has_video -%},
+    {
+      "@type": "VideoObject",
+      "@id": {{ s_url | append: '#video' | jsonify }},
+      "name": {{ page.title | default: s_title | jsonify }},
+      "description": {{ s_desc | jsonify }},
+      "thumbnailUrl": [{{ s_vid_thumb | jsonify }}],
+      "contentUrl": {{ s_vid_url | jsonify }}{% if page.upload_date and page.upload_date != '' %},
+      "uploadDate": {{ page.upload_date | date_to_xmlschema | jsonify }}{% elsif s_has_date %},
+      "uploadDate": {{ s_raw_date | date_to_xmlschema | jsonify }}{% endif %}{% if page.video_duration and page.video_duration != '' %},
+      "duration": {{ page.video_duration | jsonify }}{% endif %},
+      "author": { "@id": {{ s_person_id | jsonify }} }
+    }
+    {%- endif -%}
+    {%- unless s_is_home -%},
+    {
+      "@type": "BreadcrumbList",
+      "@id": {{ s_url | append: '#breadcrumb' | jsonify }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ s_base | append: '/' | jsonify }}
+        }{% if s_section_slug != '' %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ s_section_label | jsonify }},
+          "item": {{ s_base | append: '/' | append: s_section_slug | append: '/' | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | default: s_title | jsonify }},
+          "item": {{ s_url | jsonify }}
+        }{% else %},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: s_title | jsonify }},
+          "item": {{ s_url | jsonify }}
+        }{% endif %}
+      ]
+    }
+    {%- endunless %}
+  ]
+}
+</script>
+{%- endif -%}

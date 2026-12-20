@@ -20,10 +20,12 @@ const ignoredDirs = new Set([
 
 const defaultTopLevel = ['poetry', 'prose', 'essays', 'projects', 'visuals', 'achievements', 'creative', 'certificates', 'custom'];
 const meaningfulPageFiles = new Set([
+  'video-editing/index.md',
   'about/index.md',
   'contact/index.md',
   'resume/index.md',
   'reading/index.md',
+  'privacy/index.md',
 ]);
 
 const siteDataRaw = await fs.readFile(path.join(root, '_data', 'site.yml'), 'utf8');
@@ -132,6 +134,8 @@ const extractTags = (frontMatterData) => {
 
 const isDraftedOff = (frontMatterData) => String(frontMatterData.draft ?? '').trim().toLowerCase() === 'true';
 
+const isUnpublished = (frontMatterData) => frontMatterData.published === false || String(frontMatterData.published ?? '').trim().toLowerCase() === 'false';
+
 const isScheduledForFuture = (frontMatterData) => {
   const rawDate = frontMatterData.publish_date || frontMatterData.date;
   if (!rawDate) return false;
@@ -161,7 +165,7 @@ const main = async () => {
     const raw = await fs.readFile(file, 'utf8');
     const { data: frontMatterData, body } = extractFrontMatter(raw);
     if (frontMatterData.search === false || String(frontMatterData.search).toLowerCase() === 'false') return null;
-    if (isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
+    if (isUnpublished(frontMatterData) || isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
 
     const title = extractTitle(body, frontMatterData, rel);
     const category = String(frontMatterData.category || (isMeaningfulPage ? 'pages' : categoryFromPath(rel))).trim();

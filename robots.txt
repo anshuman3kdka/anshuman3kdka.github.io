@@ -5,29 +5,89 @@ Disallow: /search/
 Disallow: /search-index.json
 Disallow: /random-read.json
 
-# Major AI crawlers (explicitly allowed)
+# AI search & training crawlers (explicitly allowed; private/admin paths disallowed per group)
 User-agent: GPTBot
 Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
 
 User-agent: ChatGPT-User
 Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
 
 User-agent: Bytespider
 Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
 
-Sitemap: https://www.anshuman3kdka.in/sitemap.xml
+User-agent: FacebookBot
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin/
+Disallow: /search/
+Disallow: /search-index.json
+Disallow: /random-read.json
+
+Sitemap: https://anshuman3kdka.in/sitemap.xml

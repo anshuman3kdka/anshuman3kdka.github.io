@@ -1,18 +1,26 @@
 # Index of Rooms displayed on the Home page.
 # Set enabled: false to hide a room, reorder to move it, or add new rooms pointing to any URL.
 cards:
-  - type: Archive
-    title: Creative Writing
-    description: Poetry, prose, essays, and literary autopsies collected under one roof.
+  - type: Trade
+    title: Video Editing
+    description: Founder videos, talking heads, Instagram Reels, YouTube Shorts, motion graphics, dynamic captions, B-roll pacing, and sound design.
+    link_text: Explore editing
+    link_url: /video-editing/
+    count_key: ""
+    custom_count_label: Main trade
+    enabled: true
+  - type: Portfolio
+    title: Creative
+    description: Two-tier shelf switching between Video Portfolio reels and published Writing (poetry, prose, and essays).
     link_text: Open creative shelf
     link_url: /creative/
     count_key: creative
     custom_count_label: ""
     enabled: true
-  - type: Build
-    title: Software & Builds
-    description: Things built between lectures while learning what the buttons do.
-    link_text: View projects
+  - type: Hobby
+    title: Side Builds
+    description: Small web builds and vibe-coded experiments made while learning what the buttons do.
+    link_text: View builds
     link_url: /projects/
     count_key: projects
     custom_count_label: ""
@@ -43,17 +51,17 @@ cards:
     enabled: true
   - type: Profile
     title: About & Resume
-    description: Delhi student, writer, and occasional vibe-coder. CV and contact.
+    description: Freelance video editor, writer, and DU student in Delhi. Background, CV, and contact.
     link_text: Read about me
     link_url: /about/
     count_key: ""
     custom_count_label: Profile
     enabled: true
   - type: Visuals
-    title: Visuals & Reels
-    description: Photography, video essays, edits, and visual experiments.
-    link_text: Open visuals
-    link_url: /visuals/
+    title: Visuals Archive
+    description: Redirects directly to the Video Editing hub.
+    link_text: Open editing hub
+    link_url: /video-editing/
     count_key: visuals
     custom_count_label: ""
     enabled: false

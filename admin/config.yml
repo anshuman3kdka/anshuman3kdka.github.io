@@ -9,8 +9,8 @@ backend:
 media_folder: assets/uploads
 public_folder: /assets/uploads
 
-site_url: https://www.anshuman3kdka.in
-display_url: https://www.anshuman3kdka.in
+site_url: https://anshuman3kdka.in
+display_url: https://anshuman3kdka.in
 
 slug:
   encoding: ascii
@@ -33,7 +33,7 @@ x-block-types: &elastic_block_types
     summary: "Image — {{fields.caption}}"
     fields:
       - { name: src, label: Image File, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: true }
-      - { name: alt, label: Alt Text (accessibility), widget: string, required: false }
+      - { name: alt, label: Alt Text (accessibility & SEO), widget: string, required: true }
       - { name: caption, label: Caption, widget: string, required: false }
       - { name: width, label: Width, widget: select, options: ["normal", "wide", "full"], default: "normal", required: false }
 
@@ -73,7 +73,7 @@ x-block-types: &elastic_block_types
         widget: list
         fields:
           - { name: src, label: Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: true }
-          - { name: alt, label: Alt Text, widget: string, required: false }
+          - { name: alt, label: Alt Text (accessibility & SEO), widget: string, required: true }
           - { name: caption, label: Caption, widget: string, required: false }
 
   - label: Pull Quote
@@ -171,12 +171,15 @@ collections:
       - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
       - { name: eyebrow, label: Eyebrow / Theme, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
       - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary / Subtitle, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
       - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
@@ -204,12 +207,15 @@ collections:
       - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
       - { name: eyebrow, label: Eyebrow / Subgenre, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
       - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary / Subtitle, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
       - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
@@ -237,12 +243,15 @@ collections:
       - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
       - { name: eyebrow, label: Eyebrow / Topic, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
       - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary / Subtitle, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
       - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
@@ -273,11 +282,14 @@ collections:
       - { name: eyebrow, label: Eyebrow / Category, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
       - { name: status, label: Status, widget: select, options: ["Active", "Shipped", "In Progress", "Archived"], default: "Active", required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: false, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: live_url, label: Live URL, widget: string, required: false }
       - { name: repo_url, label: Repository URL, widget: string, required: false }
       - { name: tech_stack, label: Tech Stack, widget: list, required: false }
@@ -307,13 +319,23 @@ collections:
       - { name: title, label: Title, widget: string, required: true }
       - { name: eyebrow, label: Format (Reel / Video Essay / Photos), widget: string, default: "Video", required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary / Caption, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Poster / Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
-      - { name: video_url, label: Primary Video / YouTube / Vimeo URL, widget: string, required: false }
+      - { name: video_url, label: Primary Video / Embed URL (Bunny / Vimeo / Cloudflare Stream / YouTube), widget: string, required: false }
+      - { name: video_thumbnail, label: Video Thumbnail URL (for VideoObject), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: video_duration, label: Video Duration (ISO 8601, e.g. PT45S or PT2M10S), widget: string, required: false }
+      - { name: upload_date, label: Video Upload Date (YYYY-MM-DD), widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: format_type, label: Format Type (Reel / Short / Talking Head / Founder Video), widget: string, required: false }
+      - { name: client_type, label: Client Type (e.g. Founder / Creator / Brand), widget: string, required: false }
+      - { name: tools_used, label: Tools Used (optional), widget: list, required: false }
+      - { name: outcome_note, label: Outcome / Goal Note (optional, real facts only), widget: text, required: false }
       - { name: tags, label: Tags, widget: list, required: false }
       - { name: body, label: Notes / Story, widget: markdown, required: false }
       - name: blocks
@@ -341,11 +363,14 @@ collections:
       - { name: result, label: Result / Award, widget: string, required: false }
       - { name: year, label: Year, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: false, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
       - { name: video_url, label: Video / Embed URL (optional), widget: string, required: false }
@@ -373,11 +398,14 @@ collections:
       - { name: eyebrow, label: Eyebrow / Count, widget: string, required: false }
       - { name: issuer, label: Issuer, widget: string, required: false }
       - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: false, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Summary, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
       - name: certificate_list
@@ -416,8 +444,11 @@ collections:
       - { name: title, label: Page Title, widget: string, required: true }
       - { name: permalink, label: URL Path (e.g. /now/ or /film/), widget: string, required: true, hint: "Start and end with a slash, e.g. /now/." }
       - { name: eyebrow, label: Eyebrow Label, widget: string, required: false }
+      - { name: seo_title, label: SEO Title (optional), widget: string, required: false }
       - { name: summary, label: Subtitle / Lead, widget: text, required: false }
       - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: published, label: "Published (live on site)", widget: boolean, default: false, required: false }
       - { name: draft, label: Draft, widget: boolean, default: true, required: false }
       - { name: noindex, label: Hide from Search Engines, widget: boolean, default: false, required: false }
       - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }

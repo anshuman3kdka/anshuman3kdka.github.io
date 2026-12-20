@@ -13,7 +13,7 @@ const layoutsDir = path.join(root, '_layouts');
 
 const contentExtensions = new Set(['.md', '.html']);
 const ignoredDirs = new Set(['.git', '.bundle', '.jekyll-cache', '.sass-cache', 'node_modules', 'vendor', 'assets', 'scripts', 'admin', '_site', '_includes', '_layouts', '_data']);
-const defaultTopLevel = ['poetry', 'prose', 'essays', 'projects', 'visuals', 'achievements', 'creative', 'certificates', 'about', 'contact', 'resume', 'reading', 'search', 'custom', 'experience'];
+const defaultTopLevel = ['poetry', 'prose', 'essays', 'projects', 'visuals', 'video-editing', 'privacy', 'achievements', 'creative', 'certificates', 'about', 'contact', 'resume', 'reading', 'search', 'custom', 'experience'];
 
 const getAllowedTopLevel = async () => {
   try {
@@ -404,6 +404,7 @@ const buildSite = async () => {
     'search-index.json',
     'random-read.json',
     'robots.txt',
+    'llms.txt',
     'BingSiteAuth.xml',
   ];
 

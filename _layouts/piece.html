@@ -3,8 +3,9 @@ layout: default
 ---
 {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
 {%- assign page_draft_state = page.draft | append: '' | downcase -%}
+{%- assign page_pub_state = page.published | append: '' | downcase -%}
 {%- assign is_draft = false -%}
-{%- if page.draft == true or page_draft_state == 'true' -%}
+{%- if page.draft == true or page_draft_state == 'true' or page.published == false or page_pub_state == 'false' -%}
   {%- assign is_draft = true -%}
 {%- endif -%}
 
@@ -112,7 +113,7 @@ layout: default
 
         {%- if cover_image != '' -%}
           <figure class="reading-cover">
-            <img src="{{ cover_image | relative_url | escape }}" alt="{{ page.title | escape }}" loading="eager" decoding="async">
+            <img src="{{ cover_image | relative_url | escape }}" alt="{{ page.image_alt | default: page.title | escape }}" loading="eager" fetchpriority="high" decoding="async">
           </figure>
         {%- endif -%}
       </header>
@@ -227,7 +228,7 @@ layout: default
           {%- assign vm_id = v_raw | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
           {%- assign v_embed_src = 'https://player.vimeo.com/video/' | append: vm_id -%}
         {%- endif -%}
-        <figure class="cms-block cms-block--video is-wide">
+        <figure class="cms-block cms-block--video is-wide video-guard" oncontextmenu="return false;">
           {%- if v_is_embed -%}
             <div class="cms-embed-frame ratio-16x9">
               <iframe src="{{ v_embed_src | escape }}" title="{{ page.title | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -236,7 +237,7 @@ layout: default
             {%- assign v_ext = false -%}
             {%- if v_raw contains '://' -%}{%- assign v_ext = true -%}{%- endif -%}
             <div class="cms-video-frame">
-              <video src="{% if v_ext %}{{ v_raw | escape }}{% else %}{{ v_raw | relative_url | escape }}{% endif %}" controls preload="metadata"></video>
+              <video src="{% if v_ext %}{{ v_raw | escape }}{% else %}{{ v_raw | relative_url | escape }}{% endif %}"{% if page.video_thumbnail and page.video_thumbnail != '' %} poster="{% if page.video_thumbnail contains '://' %}{{ page.video_thumbnail | escape }}{% else %}{{ page.video_thumbnail | relative_url | escape }}{% endif %}"{% endif %} controls controlsList="nodownload" disablePictureInPicture preload="metadata"></video>
             </div>
           {%- endif -%}
         </figure>
@@ -313,6 +314,14 @@ layout: default
           </a>
         {%- endif -%}
       </div>
+
+      <nav class="piece-cross-links" aria-label="Explore more">
+        <a href="{{ '/video-editing/' | relative_url }}">Video Editing</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ '/creative/' | relative_url }}">Creative</a>
+        <span aria-hidden="true">·</span>
+        <a href="{{ '/contact/' | relative_url }}">Work together</a>
+      </nav>
     </article>
 
     {%- if section_slug != '' -%}
@@ -324,7 +333,8 @@ layout: default
         {%- assign p_head = p.path | slice: 0, sec_prefix.size | downcase -%}
         {%- if p_head != sec_prefix -%}{%- continue -%}{%- endif -%}
         {%- assign p_draft = p.draft | append: '' | downcase -%}
-        {%- if p.draft == true or p_draft == 'true' -%}{%- continue -%}{%- endif -%}
+        {%- assign p_pub = p.published | append: '' | downcase -%}
+        {%- if p.draft == true or p_draft == 'true' or p.published == false or p_pub == 'false' -%}{%- continue -%}{%- endif -%}
         {%- assign p_raw_date = p.publish_date | default: p.date -%}
         {%- assign p_ts = 0 -%}
         {%- if p_raw_date and p_raw_date != '' -%}

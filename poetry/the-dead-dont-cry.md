@@ -2,6 +2,7 @@
 title: The Dead Don’t Cry
 author: Anshuman3kdka
 eyebrow: On emotional absence
+published: false
 ---
 Used to say an eye for an eye,  
 There’s sin in them her eyes so wry,  

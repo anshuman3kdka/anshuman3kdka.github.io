@@ -1,6 +1,7 @@
 ---
 title: Resume
-description: Education, leadership experience, projects, and skills for Anshuman Pandey.
+seo_title: Resume & CV — Anshuman Pandey | Video Editor & Writer
+description: Resume of Anshuman Pandey covering freelance short-form video editing, writing, leadership societies at Sri Venkateswara College DU, and skills.
 ---
 
 {%- assign res = site.data.resume -%}

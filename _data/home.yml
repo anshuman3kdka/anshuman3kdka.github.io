@@ -1,18 +1,18 @@
 # Controls every word and toggle on the Home page (/).
 # Add videos, photos, embeds, galleries, notes, or CTAs via extra_blocks below.
 hero:
-  manifesto: I write to understand, and build things just to see what the buttons do.
+  manifesto: I edit videos for founders and creators, write to understand things, and vibe-code on the side.
   lead: "" # Leave blank to automatically use Site Tagline from _data/site.yml
-  primary_cta_label: Browse the archive
-  primary_cta_url: /creative/
+  primary_cta_label: Video editing & scope
+  primary_cta_url: /video-editing/
   secondary_cta_label: Search
 
 selected_writing:
   enabled: true
   title: Selected writing
-  lead: Latest published essays, prose, and poetry.
-  cta_label: All writing
-  cta_url: /creative/
+  lead: Latest published essays, prose, and poetry from the desk.
+  cta_label: Open creative shelf
+  cta_url: /creative/?tab=writing
   max_items: 5
 
 quote_stage:
@@ -23,7 +23,7 @@ quote_stage:
 rooms_section:
   enabled: true
   title: Index of rooms
-  lead: Everything across the site, shelved cleanly.
+  lead: Video editing up front, writing at the core, hobby builds on the side.
 
 roulette:
   enabled: true

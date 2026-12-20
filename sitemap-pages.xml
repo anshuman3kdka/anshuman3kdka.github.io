@@ -19,13 +19,15 @@ robots: noindex,nofollow
     {% if p.noindex == true or p.robots contains 'noindex' %}
       {% assign is_noindex = true %}
     {% endif %}
-    {% unless p.url contains '/404' or p.url contains '/admin' or p.url contains '/search/' or p.draft == true or is_future or is_noindex or p.sitemap == false %}
+    {% assign is_unpublished = false %}
+    {% if p.published == false or p.draft == true %}
+      {% assign is_unpublished = true %}
+    {% endif %}
+    {% unless p.url contains '/404' or p.url contains '/admin' or p.url contains '/search/' or p.url contains '/visuals/' or is_unpublished or is_future or is_noindex or p.sitemap == false %}
       {% if p.url %}
   <url>
     <loc>{{ p.url | absolute_url | xml_escape }}</loc>
     <lastmod>{{ p.last_modified_at | default: p.publish_date | default: p.date | default: site.time | date_to_xmlschema }}</lastmod>
-    <changefreq>{% if p.url == '/' %}daily{% elsif p.url contains '/contact/' %}monthly{% else %}weekly{% endif %}</changefreq>
-    <priority>{% if p.url == '/' %}1.0{% elsif p.name == 'index.md' %}0.7{% else %}0.8{% endif %}</priority>
   </url>
       {% endif %}
     {% endunless %}

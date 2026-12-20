@@ -1,0 +1,31 @@
+name: Weekly SEO Health Check
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC (09:30 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Run local SEO audit
+        run: node scripts/seo-audit-local.mjs
+
+      - name: Run live SEO health check
+        run: bash scripts/seo-health-check.sh https://anshuman3kdka.in

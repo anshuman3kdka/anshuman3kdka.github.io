@@ -28,4 +28,5 @@ certificate_list:
   - image: /assets/uploads/screenshot-20260309-211441.webp
     details: "## AI for App Building"
     credentials: https://www.coursera.org/account/accomplishments/records/0GE6N0QQ1QAR
+published: false
 ---

@@ -1,6 +1,7 @@
 ---
 title: Contact
-description: Reach out for writing work, collaborations, or questions.
+seo_title: Hire for Video Editing or Say Hello | Anshuman3kdka
+description: Send raw footage briefs for founder videos, talking heads, Reels, and Shorts — or reach out about writing collaborations from Delhi, India.
 ---
 
 {%- assign contact = site.data.contact -%}

@@ -43,12 +43,12 @@
           {%- if vid_src contains '://' -%}{%- assign vid_is_ext = true -%}{%- endif -%}
           {%- assign poster_is_ext = false -%}
           {%- if vid_poster contains '://' -%}{%- assign poster_is_ext = true -%}{%- endif -%}
-          <figure class="cms-block cms-block--video is-{{ vid_width | escape }} reveal-on-scroll">
+          <figure class="cms-block cms-block--video is-{{ vid_width | escape }} video-guard reveal-on-scroll" oncontextmenu="return false;">
             <div class="cms-video-frame">
               <video
                 src="{% if vid_is_ext %}{{ vid_src | escape }}{% else %}{{ vid_src | relative_url | escape }}{% endif %}"
                 {% if vid_poster != '' %}poster="{% if poster_is_ext %}{{ vid_poster | escape }}{% else %}{{ vid_poster | relative_url | escape }}{% endif %}"{% endif %}
-                {% if block.autoplay %}autoplay muted playsinline{% else %}controls{% endif %}
+                {% if block.autoplay %}autoplay muted playsinline{% else %}controls controlsList="nodownload" disablePictureInPicture{% endif %}
                 {% if block.loop %}loop{% endif %}
                 {% if block.muted %}muted{% endif %}
                 preload="metadata"
@@ -79,7 +79,7 @@
           {%- endif -%}
           {%- assign embed_width = block.width | default: 'normal' | downcase -%}
           {%- assign embed_ratio = block.aspect | default: '16x9' | downcase -%}
-          <figure class="cms-block cms-block--embed is-{{ embed_width | escape }} reveal-on-scroll">
+          <figure class="cms-block cms-block--embed is-{{ embed_width | escape }} video-guard reveal-on-scroll" oncontextmenu="return false;">
             <div class="cms-embed-frame ratio-{{ embed_ratio | escape }}">
               <iframe
                 src="{{ embed_src | escape }}"

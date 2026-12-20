@@ -2,6 +2,7 @@
 title: Adam Won’t Know
 author: Anshuman3kdka
 eyebrow: on temptation
+published: false
 ---
 It’s right there, just within your reach,  
 Care not about the trust you’ll breach,  

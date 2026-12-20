@@ -1,35 +1,42 @@
 # Every word and card on /contact/.
 eyebrow: Contact
-title: Send the note. I’ll find it on the desk.
-lead: Best for writing work, collaborations, editing, questions, or projects where words need structure and personality.
+title: Send the footage, the brief, or a note.
+lead: Best for freelance video editing (founder videos, talking heads, Reels, Shorts, LinkedIn clips), writing work, or honest feedback.
 
 cards:
-  - badge: Email
+  - badge: Video Editing & Email
     badge_style: brass
     auto_source: email
     title: ""
-    body: The fastest way to reach me for collaborations, commissions, or honest feedback.
-    link_text: Open mail client
+    body: Share a link to your raw footage or channel, target format (Reel, Short, LinkedIn, or talking head), clip count, and rough deadline.
+    link_text: Send an email
     url: ""
+  - badge: Scope First
+    badge_style: muted
+    auto_source: ""
+    title: Video Editing Hub
+    body: Check formats, motion graphics & caption scope, workflow, and how raw files turn into publish-ready cuts before emailing.
+    link_text: Read editing scope
+    url: /video-editing/
   - badge: Social
     badge_style: muted
     auto_source: linkedin
     title: LinkedIn
-    body: Connect for internships, student consulting work, or editorial projects.
+    body: Connect for ongoing founder video editing, retainers, internships, or editorial collaborations.
     link_text: Open LinkedIn
     url: ""
   - badge: Feedback
     badge_style: muted
     auto_source: review
     title: ""
-    body: Drop a quick review, critique, or book recommendation via the Tally form.
+    body: Drop a quick review, critique, or note via the Tally form.
     link_text: Open form
     url: ""
   - badge: Location
     badge_style: muted
     auto_source: location
     title: ""
-    body: IST (UTC+5:30). Usually replying between lectures, drafts, and late-night revisions.
+    body: IST (UTC+5:30). Working remotely with founders and creators across time zones, usually replying between edits and lectures.
     link_text: ""
     url: ""
 

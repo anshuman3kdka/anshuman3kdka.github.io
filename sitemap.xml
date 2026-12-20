@@ -13,7 +13,7 @@ robots: noindex,nofollow
   {% assign collection_url_count = 0 %}
   {% for collection in site.collections %}
     {% for d in collection.docs %}
-      {% if d.sitemap != false and d.url %}
+      {% if d.sitemap != false and d.url and d.draft != true and d.published != false %}
         {% assign collection_url_count = collection_url_count | plus: 1 %}
       {% endif %}
     {% endfor %}

@@ -1,6 +1,7 @@
 ---
 title: About
-description: About Anshuman Pandey, his writing background, and what sits on the desk.
+seo_title: About Anshuman Pandey | Video Editor & Writer
+description: Meet Anshuman Pandey — freelance short-form video editor, writer of essays and poetry, and B.Com Hons student at Sri Venkateswara College, Delhi.
 ---
 
 {%- assign about = site.data.about -%}
@@ -13,7 +14,10 @@ description: About Anshuman Pandey, his writing background, and what sits on the
         class="profile-avatar"
         src="{{ about.portrait_image | relative_url | escape }}"
         alt="{{ about.portrait_alt | default: 'Portrait' | escape }}"
-        loading="lazy"
+        width="2941"
+        height="2942"
+        loading="eager"
+        fetchpriority="high"
       >
       {%- endif -%}
       <figcaption class="piece-meta">{{ about.portrait_caption | default: 'Anshuman Pandey' | escape }} · {{ site.data.site.location | default: 'Delhi, India' | escape }}</figcaption>

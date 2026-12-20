@@ -1,4 +1,7 @@
 {%- assign item = include.item -%}
+{%- assign card_draft = item.draft | append: '' | downcase -%}
+{%- assign card_pub = item.published | append: '' | downcase -%}
+{%- unless item.draft == true or card_draft == 'true' or item.published == false or card_pub == 'false' -%}
 {%- assign card_style = include.style | default: 'row' -%}
 {%- assign item_cat = include.category | default: '' -%}
 {%- if item_cat == '' -%}
@@ -169,3 +172,4 @@
   <span class="piece-meta">{{ badge_label | escape }}{% if item_words > 0 %} · {{ read_minutes }} min{% endif %}</span>
 </a>
 {%- endif -%}
+{%- endunless -%}

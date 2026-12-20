@@ -2,6 +2,7 @@
 title: The Violin Elegy
 author: Anshuman3kdka
 eyebrow: on fatal love
+published: false
 ---
 The violins struck a higher note,  
 My corpse flows down in wooden boat.  

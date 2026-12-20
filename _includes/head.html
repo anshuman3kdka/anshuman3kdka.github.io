@@ -1,8 +1,9 @@
 {%- assign site_title = site.data.site.site_title | default: 'Anshuman3kdka' -%}
-{%- assign site_description = site.data.site.site_description | default: site.data.site.site_tagline | default: 'Essays, fiction, poetry, and creative technology by Anshuman3kdka.' -%}
+{%- assign site_description = site.data.site.site_description | default: site.data.site.site_tagline | default: 'Freelance video editor for founders, talking heads, Reels & Shorts. Essays, poetry, prose, and occasional web builds by Anshuman Pandey.' -%}
 {%- assign page_draft_state = page.draft | append: '' | downcase -%}
+{%- assign page_pub_state = page.published | append: '' | downcase -%}
 {%- assign is_draft = false -%}
-{%- if page.draft == true or page_draft_state == 'true' -%}
+{%- if page.draft == true or page_draft_state == 'true' or page.published == false or page_pub_state == 'false' -%}
   {%- assign is_draft = true -%}
 {%- endif -%}
 
@@ -39,7 +40,7 @@
   {%- assign meta_title = page.seo_title | default: page.title | default: site_title -%}
   {%- assign meta_description = page.description | default: page.summary | default: site_description | strip_html | normalize_whitespace | truncate: 180 -%}
 
-  {%- assign site_base = site.url | default: '' | strip -%}
+  {%- assign site_base = site.url | default: 'https://anshuman3kdka.in' | strip -%}
   {%- if site_base != '' -%}
     {%- assign base_last = site_base | slice: -1, 1 -%}
     {%- if base_last == '/' -%}
@@ -57,11 +58,7 @@
       {%- if c_first != '/' -%}
         {%- assign raw_canonical = '/' | append: raw_canonical -%}
       {%- endif -%}
-      {%- if site_base != '' -%}
-        {%- assign canonical_url = site_base | append: raw_canonical -%}
-      {%- else -%}
-        {%- assign canonical_url = raw_canonical | relative_url -%}
-      {%- endif -%}
+      {%- assign canonical_url = site_base | append: raw_canonical -%}
     {%- endif -%}
   {%- else -%}
     {%- assign page_path_url = page.url | default: '/' -%}
@@ -69,15 +66,12 @@
     {%- if p_first != '/' -%}
       {%- assign page_path_url = '/' | append: page_path_url -%}
     {%- endif -%}
-    {%- if site_base != '' -%}
-      {%- assign canonical_url = site_base | append: page_path_url -%}
-    {%- else -%}
-      {%- assign canonical_url = page_path_url | relative_url -%}
-    {%- endif -%}
+    {%- assign canonical_url = site_base | append: page_path_url -%}
   {%- endif -%}
 
-  {%- assign social_image = page.og_image | default: page.social_image | default: page.featured_image | default: page.image | default: site.data.site.social_image | default: site.data.site.featured_image -%}
+  {%- assign social_image = page.og_image | default: page.social_image | default: page.featured_image | default: page.image | default: page.video_thumbnail | default: site.data.site.social_image | default: site.data.site.featured_image -%}
   {%- assign social_image_url = '' -%}
+  {%- assign social_image_alt = page.og_image_alt | default: page.image_alt | default: meta_title -%}
   {%- if social_image and social_image != '' -%}
     {%- assign social_image_str = social_image | strip -%}
     {%- if social_image_str contains '://' -%}
@@ -87,12 +81,19 @@
       {%- if si_first != '/' -%}
         {%- assign social_image_str = '/' | append: social_image_str -%}
       {%- endif -%}
-      {%- if site_base != '' -%}
-        {%- assign social_image_url = site_base | append: social_image_str -%}
-      {%- else -%}
-        {%- assign social_image_url = social_image_str | relative_url -%}
-      {%- endif -%}
+      {%- assign social_image_url = site_base | append: social_image_str -%}
     {%- endif -%}
+  {%- endif -%}
+
+  {%- assign is_piece_og = false -%}
+  {%- if page.name != 'index.md' -%}
+    {%- if page.path contains 'poetry/' or page.path contains 'prose/' or page.path contains 'essays/' or page.path contains 'visuals/' or page.path contains 'projects/' or page.path contains 'achievements/' or page.path contains 'certificates/' -%}
+      {%- assign is_piece_og = true -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign og_type_val = page.og_type | default: 'website' -%}
+  {%- if is_piece_og and page.og_type == nil -%}
+    {%- assign og_type_val = 'article' -%}
   {%- endif -%}
 
   {%- assign page_noindex = page.noindex | append: '' | downcase -%}
@@ -101,7 +102,9 @@
     {%- assign robots_content = 'noindex, nofollow' -%}
   {%- endif -%}
 
-  {%- if meta_title == site_title -%}
+  {%- if page.seo_title and page.seo_title != '' -%}
+<title>{{ page.seo_title | escape }}</title>
+  {%- elsif meta_title == site_title -%}
 <title>{{ site_title | escape }}</title>
   {%- else -%}
 <title>{{ meta_title | escape }} · {{ site_title | escape }}</title>
@@ -109,20 +112,34 @@
 <meta name="description" content="{{ meta_description | escape }}">
 <meta name="robots" content="{{ robots_content | escape }}">
 <link rel="canonical" href="{{ canonical_url | escape }}">
+<meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="{{ site_title | escape }}">
 <meta property="og:title" content="{{ meta_title | escape }}">
 <meta property="og:description" content="{{ meta_description | escape }}">
-<meta property="og:type" content="{{ page.og_type | default: 'website' | escape }}">
+<meta property="og:type" content="{{ og_type_val | escape }}">
 <meta property="og:url" content="{{ canonical_url | escape }}">
+  {%- if is_piece_og -%}
+<meta property="article:author" content="Anshuman Pandey">
+    {%- if raw_pub_date and raw_pub_date != '' -%}
+<meta property="article:published_time" content="{{ raw_pub_date | date_to_xmlschema | escape }}">
+    {%- endif -%}
+    {%- if page.last_modified_at and page.last_modified_at != '' -%}
+<meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema | escape }}">
+    {%- endif -%}
+  {%- endif -%}
   {%- if social_image_url != '' -%}
 <meta property="og:image" content="{{ social_image_url | escape }}">
+<meta property="og:image:alt" content="{{ social_image_alt | escape }}">
   {%- endif -%}
 <meta name="twitter:card" content="{{ page.twitter_card | default: 'summary_large_image' | escape }}">
 <meta name="twitter:title" content="{{ meta_title | escape }}">
 <meta name="twitter:description" content="{{ meta_description | escape }}">
   {%- if social_image_url != '' -%}
 <meta name="twitter:image" content="{{ social_image_url | escape }}">
+<meta name="twitter:image:alt" content="{{ social_image_alt | escape }}">
   {%- endif -%}
+
+  {% include schema.html canonical_url=canonical_url meta_title=meta_title meta_description=meta_description social_image_url=social_image_url site_base=site_base is_future=is_future %}
 {%- endif -%}
 
 <meta name="theme-color" content="#1D0814">

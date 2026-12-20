@@ -127,6 +127,8 @@ const extractExcerpt = (body, frontMatterData) => {
 
 const isDraftedOff = (frontMatterData) => String(frontMatterData.draft ?? '').trim().toLowerCase() === 'true';
 
+const isUnpublished = (frontMatterData) => frontMatterData.published === false || String(frontMatterData.published ?? '').trim().toLowerCase() === 'false';
+
 const isScheduledForFuture = (frontMatterData) => {
   const rawDate = frontMatterData.publish_date || frontMatterData.date;
   if (!rawDate) return false;
@@ -152,7 +154,7 @@ const main = async () => {
     const raw = await fs.readFile(file, 'utf8');
     const { data: frontMatterData, body } = extractFrontMatter(raw);
     if (frontMatterData.search === false || String(frontMatterData.search).toLowerCase() === 'false') return null;
-    if (isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
+    if (isUnpublished(frontMatterData) || isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
 
     const category = String(frontMatterData.category || categoryFromPath(rel)).trim();
     const url = toUrl(rel, frontMatterData);

@@ -2,11 +2,28 @@
 eyebrow: Curriculum Vitae
 name: Anshuman Pandey
 print_label: Print / PDF
-summary_title: Professional Summary
+summary_title: Profile
 summary: >-
-  A first-year B.Com (Hons) learner at Sri Venkateswara College bringing energy into every project while building expertise in core business concepts. Interested in how brands communicate, with attention turning toward narrative-driven approaches in marketing. Active across student groups focused on consulting, finance, and promotion—shaping abilities where numbers meet online engagement—alongside independent writing assignments across platforms. Exploring opportunities to apply composition, elementary analytics, and strategic planning within fast-moving internship settings.
+  Freelance short-form video editor and writer based in Delhi, India, pursuing a B.Com (Hons) at Sri Venkateswara College, University of Delhi. Focused on founder videos, talking heads, Instagram Reels, YouTube Shorts, and LinkedIn content — combining hook optimization, B-roll pacing, dynamic captions, clean motion graphics, and sound design into one quick-content editing workflow. Alongside client editing, writes essays, poetry, and fiction, participates in student consulting and marketing societies, and tinkers with vibe-coded web builds as a side hobby.
 
 main_sections:
+  - title: Freelance & Creative Work
+    items:
+      - heading: Freelance Video Editor
+        date: Present
+        meta: Remote · Worldwide
+        url: /video-editing/
+        bullets:
+          - Edit founder videos, talking heads, Instagram Reels, YouTube Shorts, and LinkedIn founder content end-to-end.
+          - Handle hook optimization, B-roll pacing, dynamic captions, clean motion graphics, and sound design in a single quick-content workflow.
+          - Focus on retention, clarity, and narrative rhythm rather than heavy VFX production.
+      - heading: Independent Writer & Web Tinkerer
+        date: 2025 – Present
+        meta: Anshuman3kdka
+        url: /
+        bullets:
+          - Write essays, short fiction, and poetry centered on literature, storytelling mechanics, and structure.
+          - Maintain a personal portfolio site with custom search, ambient audio, and CMS-driven publishing built through vibe-coding.
   - title: Extracurricular & Leadership
     items:
       - heading: 180 Degrees Consulting, Sri Venkateswara College
@@ -38,16 +55,6 @@ main_sections:
         bullets:
           - Participated in monthly seminars and discussions focused on financial markets, investment strategies, and corporate finance.
           - Gained introductory exposure to financial analysis and the interpretation of fundamental market data.
-  - title: Projects & Freelance
-    items:
-      - heading: Freelance Content Creator & Writer
-        date: 2025 – Present
-        meta: Anshuman3kdka
-        url: /
-        bullets:
-          - Manage a personal portfolio website offering services in ghostwriting, copywriting, and blogging.
-          - Draft, edit, and publish web content, focusing on storytelling and digital communication.
-          - Independently research industry trends, including the impact of AI on content creation, to deliver relevant and engaging copy for diverse audiences.
 
 education_title: Education
 education:
@@ -60,29 +67,40 @@ education:
 
 skills_title: Skills
 skill_groups:
+  - label: Video Editing
+    tags:
+      - Founder Videos
+      - Talking Heads
+      - Reels & Shorts
+      - LinkedIn Video
+      - Hook Optimization
+      - Dynamic Captions
+      - Motion Graphics
+      - B-Roll Pacing
+      - Sound Design
+  - label: Content & Writing
+    tags:
+      - Essays
+      - Storytelling
+      - Copywriting
+      - Creative Writing
+      - Web Writing
+      - Technical Writing
   - label: Business & Analysis
     tags:
       - Market Research
       - Data Analysis
       - Financial Concepts
       - Business Strategy
-  - label: Content & Communication
+  - label: Side Hobby
     tags:
-      - Copywriting
-      - Ghostwriting
-      - Blogging
-      - Web Writing
-      - Technical Writing
-      - Storytelling
-  - label: Soft Skills
-    tags:
-      - Problem Solving
-      - Adaptability
-      - English Proficiency
-      - Teamwork
+      - Vibe Coding
+      - Static Web Builds
 
 links_title: Links
 quick_links:
+  - label: Video Editing
+    url: /video-editing/
   - label: Achievements
     url: /achievements/
   - label: Certificates

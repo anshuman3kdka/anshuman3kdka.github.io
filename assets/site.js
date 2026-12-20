@@ -1053,6 +1053,86 @@ const initCommandPalette = () => {
   });
 };
 
+// ─── Creative Two-Tier Toggle (Video Portfolio ↔ Writing) ───────────────────
+
+const initCreativeTierToggle = () => {
+  const buttons = Array.from(document.querySelectorAll('[data-creative-tier]'));
+  if (!buttons.length) return;
+
+  const panels = Array.from(document.querySelectorAll('[data-tier-panel]'));
+  const writingFilters = Array.from(document.querySelectorAll('[data-writing-filters]'));
+  const validTiers = new Set(['video', 'writing']);
+
+  const readInitialTier = () => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tab = String(params.get('tab') || '').trim().toLowerCase();
+      if (validTiers.has(tab)) return tab;
+    } catch (_error) {
+      // Ignore URL parsing errors.
+    }
+    const activeBtn = buttons.find((btn) => btn.getAttribute('aria-pressed') === 'true' || btn.classList.contains('is-active'));
+    const btnTier = String(activeBtn?.dataset.creativeTier || '').trim().toLowerCase();
+    return validTiers.has(btnTier) ? btnTier : 'video';
+  };
+
+  const writeTierToUrl = (tier) => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', tier);
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    } catch (_error) {
+      // Ignore history API errors in restricted contexts.
+    }
+  };
+
+  const setActiveTier = (rawTier, { syncUrl = false } = {}) => {
+    const tier = validTiers.has(rawTier) ? rawTier : 'video';
+
+    buttons.forEach((btn) => {
+      const btnTier = String(btn.dataset.creativeTier || '').trim().toLowerCase();
+      const isActive = btnTier === tier;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    panels.forEach((panel) => {
+      const panelTier = String(panel.dataset.tierPanel || '').trim().toLowerCase();
+      panel.hidden = panelTier !== tier;
+    });
+
+    writingFilters.forEach((el) => {
+      el.hidden = tier !== 'writing';
+    });
+
+    if (syncUrl) {
+      writeTierToUrl(tier);
+    }
+  };
+
+  buttons.forEach((btn, index) => {
+    if (btn.dataset.creativeTierBound === 'true') return;
+    btn.dataset.creativeTierBound = 'true';
+
+    btn.addEventListener('click', () => {
+      setActiveTier(btn.dataset.creativeTier, { syncUrl: true });
+    });
+
+    btn.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % buttons.length
+        : (index - 1 + buttons.length) % buttons.length;
+      const nextBtn = buttons[nextIndex];
+      setActiveTier(nextBtn.dataset.creativeTier, { syncUrl: true });
+      nextBtn.focus();
+    });
+  });
+
+  setActiveTier(readInitialTier(), { syncUrl: false });
+};
+
 // ─── Listing Category Filter Pills ───────────────────────────────────────────
 
 const initCategoryFilters = () => {
@@ -1416,6 +1496,7 @@ const initPage = () => {
   initRandomReadCard();
   initRandomReadButton();
   initCommandPalette();
+  initCreativeTierToggle();
   initCategoryFilters();
   initCopyLinkButtons();
   initAudioPopover();

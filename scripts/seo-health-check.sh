@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${1:-https://www.anshuman3kdka.in}"
+BASE_URL="${1:-https://anshuman3kdka.in}"
 SITEMAP_URL="${BASE_URL%/}/sitemap.xml"
-KEY_PATHS=("/" "/essays/" "/projects/" "/about/")
+KEY_PATHS=(
+  "/"
+  "/video-editing/"
+  "/creative/"
+  "/about/"
+  "/contact/"
+  "/resume/"
+  "/privacy/"
+  "/llms.txt"
+  "/robots.txt"
+  "/sitemap.xml"
+)
 
 check_url() {
   local url="$1"
@@ -24,7 +35,7 @@ if ! check_url "$SITEMAP_URL"; then
 fi
 
 echo
-echo "[2/3] Validating key pages"
+echo "[2/3] Validating key pages & machine-readable files"
 for path in "${KEY_PATHS[@]}"; do
   if ! check_url "${BASE_URL%/}${path}"; then
     failures=$((failures + 1))
@@ -33,7 +44,6 @@ done
 
 echo
 echo "[3/3] Sampling first 25 sitemap URLs for HTTP status"
-# Basic XML URL extraction without additional dependencies.
 mapfile -t urls < <(curl -L -sS -- "$SITEMAP_URL" | sed -n 's:.*<loc>\(.*\)</loc>.*:\1:p' | head -n 25)
 
 if [ "${#urls[@]}" -eq 0 ]; then
@@ -45,7 +55,6 @@ bad=0
 if [ "${#urls[@]}" -gt 0 ]; then
   for url in "${urls[@]}"; do
     status=$(curl -L -sS -o /dev/null -w '%{http_code}' -- "$url")
-    # Match exactly 3-digit 2xx/3xx codes so partial matches (e.g., "30" or "x200") don't slip through.
     if [[ "$status" =~ ^[23][0-9][0-9]$ ]]; then
       printf 'OK   %s %s\n' "$status" "$url"
     else
@@ -64,5 +73,4 @@ if [ "$failures" -gt 0 ]; then
 fi
 
 echo
-
 echo "SEO health check completed successfully."

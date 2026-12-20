@@ -1,11 +1,11 @@
 ---
 title: Home
-description: Anshuman's personal reading room featuring essays, original poetry, prose, visuals, and projects built between lectures.
+seo_title: Freelance Video Editor & Writer | Anshuman3kdka
+description: Freelance video editor for founder videos, talking heads, Reels, and Shorts — plus essays, poetry, and vibe-coded side builds from Delhi, India.
 ---
 
 {%- assign home = site.data.home -%}
 {%- assign current_time = 'now' | date: '%s' | plus: 0 -%}
-{%- assign all_content_pages = site.pages | where_exp: "p", "p.name != 'index.md'" | where_exp: "p", "p.draft != true" -%}
 
 {%- assign home_essay_count = 0 -%}
 {%- assign home_poetry_count = 0 -%}
@@ -19,7 +19,13 @@ description: Anshuman's personal reading room featuring essays, original poetry,
 
 {%- assign recent_entries = "" | split: "" -%}
 
-{%- for item in all_content_pages -%}
+{%- for item in site.pages -%}
+  {%- if item.name == 'index.md' -%}{%- continue -%}{%- endif -%}
+  {%- assign item_draft_str = item.draft | append: '' | downcase -%}
+  {%- if item.draft == true or item_draft_str == 'true' -%}{%- continue -%}{%- endif -%}
+  {%- assign item_pub_str = item.published | append: '' | downcase -%}
+  {%- if item.published == false or item_pub_str == 'false' -%}{%- continue -%}{%- endif -%}
+
   {%- assign item_date_raw = item.publish_date | default: item.date -%}
   {%- assign item_ts = 0 -%}
   {%- assign item_future = false -%}
@@ -66,10 +72,11 @@ description: Anshuman's personal reading room featuring essays, original poetry,
 {%- if hero_lead == '' -%}{%- assign hero_lead = site.data.site.site_tagline -%}{%- endif -%}
 
 <section class="hero-quiet" aria-labelledby="hero-title">
-  <h1 class="hero-title" id="hero-title">{{ home.hero.manifesto | default: 'I write to understand, and build things just to see what the buttons do.' | escape }}</h1>
+  <h1 class="hero-title" id="hero-title">{{ home.hero.manifesto | default: 'I edit videos for founders and creators, write to understand things, and vibe-code on the side.' | escape }}</h1>
   <p class="hero-lead">{{ hero_lead | escape }}</p>
   <div class="hero-actions">
-    <a class="btn btn--primary" href="{{ home.hero.primary_cta_url | default: '/creative/' | relative_url | escape }}">{{ home.hero.primary_cta_label | default: 'Browse the archive' | escape }}</a>
+    <a class="btn btn--primary" href="{{ home.hero.primary_cta_url | default: '/video-editing/' | relative_url | escape }}">{{ home.hero.primary_cta_label | default: 'Video editing & scope' | escape }}</a>
+    <a class="btn btn--ghost" href="{{ '/creative/' | relative_url }}">Creative shelf</a>
     <button class="btn btn--ghost" type="button" data-open-palette>
       <span>{{ home.hero.secondary_cta_label | default: 'Search' | escape }}</span>
       <kbd class="palette-kbd" aria-hidden="true">⌘K</kbd>
@@ -82,11 +89,12 @@ description: Anshuman's personal reading room featuring essays, original poetry,
   <div class="section-head">
     <div>
       <h2 class="section-title" id="selected-writing-title">{{ home.selected_writing.title | default: 'Selected writing' | escape }}</h2>
-      <p class="section-lead">{{ home.selected_writing.lead | default: 'Latest published essays, prose, and poetry.' | escape }}</p>
+      <p class="section-lead">{{ home.selected_writing.lead | default: 'Latest published essays, prose, and poetry from the desk.' | escape }}</p>
     </div>
-    <a class="btn btn--ghost btn--sm" href="{{ home.selected_writing.cta_url | default: '/creative/' | relative_url | escape }}">{{ home.selected_writing.cta_label | default: 'All writing' | escape }}</a>
+    <a class="btn btn--ghost btn--sm" href="{{ home.selected_writing.cta_url | default: '/creative/?tab=writing' | relative_url | escape }}">{{ home.selected_writing.cta_label | default: 'Open creative shelf' | escape }}</a>
   </div>
 
+  {%- if recent_entries_sorted.size > 0 -%}
   <div class="piece-list">
   {%- assign rendered_recent = 0 -%}
   {%- for entry in recent_entries_sorted -%}
@@ -120,6 +128,11 @@ description: Anshuman's personal reading room featuring essays, original poetry,
     {%- endif -%}
   {%- endfor -%}
   </div>
+  {%- else -%}
+  <div class="empty-shelf-note">
+    <p>Writing shelf is currently being curated in private — check back soon. In the meantime, explore <a href="{{ '/video-editing/' | relative_url }}">Video Editing</a> or read <a href="{{ '/about/' | relative_url }}">About</a>.</p>
+  </div>
+  {%- endif -%}
 </section>
 {%- endif -%}
 
@@ -146,7 +159,7 @@ description: Anshuman's personal reading room featuring essays, original poetry,
   <div class="section-head">
     <div>
       <h2 class="section-title" id="rooms-title">{{ home.rooms_section.title | default: 'Index of rooms' | escape }}</h2>
-      <p class="section-lead">{{ home.rooms_section.lead | default: 'Everything across the site, shelved cleanly.' | escape }}</p>
+      <p class="section-lead">{{ home.rooms_section.lead | default: 'Video editing up front, writing at the core, hobby builds on the side.' | escape }}</p>
     </div>
   </div>
 
@@ -199,7 +212,7 @@ description: Anshuman's personal reading room featuring essays, original poetry,
 </section>
 {%- endif -%}
 
-{%- if home.roulette.enabled != false -%}
+{%- if home.roulette.enabled != false and recent_entries_sorted.size > 0 -%}
 <section class="editorial-band reveal-on-scroll" aria-labelledby="roulette-title">
   <div class="roulette-stage">
     <div>

@@ -1,6 +1,7 @@
 ---
 title: Reading List
-description: Books, essays, and influences on the shelf—editable anytime from Sveltia CMS.
+seo_title: Reading List & Craft Influences | Anshuman3kdka
+description: Books, essays, and craft influences shaping Anshuman's approach to storytelling, structure, pacing, and voice — editable in Sveltia CMS.
 ---
 
 {%- assign reading_cfg = site.data.reading -%}

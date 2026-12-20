@@ -1,29 +1,35 @@
 # Global site identity, navigation, links, analytics, and reusable UI wording.
 # Everything here is editable in Sveltia CMS (/admin/).
 site_title: Anshuman3kdka
-site_description: Essays, fiction, poetry, visuals, and projects built between lectures by Anshuman Pandey.
+site_description: Freelance video editor for founder videos, talking heads, Reels, and Shorts — plus essays, poetry, and occasional vibe-coded builds from Delhi, India.
 site_tagline: >-
-  I write essays, fiction, and poetry. Usually about literature,
-  occasionally about why most of it fails. Currently a student, open to work
-  that doesn't require me to use the word 'synergy.'
-brand_url: /
-availability_status: Open to curious work
-search_placeholder: Search essays, poetry, prose, projects, visuals, achievements, and certificates
+  I edit founder videos, talking heads, Reels, and Shorts with pacing, dynamic
+  captions, motion graphics, and sound design that hold attention. Between
+  timelines, I write essays, fiction, and poetry — and occasionally vibe-code
+  things just to see what the buttons do.
+brand_url: https://anshuman3kdka.in
+availability_status: Open for video editing projects
+search_placeholder: Search video editing, essays, poetry, prose, builds, achievements, and certificates
 social_image: /assets/uploads/img-20260218-133159763-1-1.webp
 
 footer_heading: Leave a review :)
 footer_review_url: https://tally.so/r/rjlA4v
 footer_review_cta: Write a review
-footer_contact_cta: Get in touch
+footer_contact_cta: Hire for editing
 footer_contact_url: /contact/
 footer_location_prefix: Based in
 footer_copyright_prefix: "© 2026"
-footer_note: Built between lectures
+footer_note: Cut and written between lectures
 
 contact_email: thisisanshumanp@gmail.com
 location: Delhi, India
 
 content_sections:
+  - name: video-editing
+    label: Video Editing
+    slug: video-editing
+    enabled: true
+    show_in_header: true
   - name: creative
     label: Creative
     slug: creative
@@ -34,11 +40,6 @@ content_sections:
     slug: projects
     enabled: true
     show_in_header: true
-  - name: visuals
-    label: Visuals
-    slug: visuals
-    enabled: true
-    show_in_header: false
   - name: achievements
     label: Achievements
     slug: achievements
@@ -54,6 +55,11 @@ content_sections:
     slug: reading
     enabled: true
     show_in_header: true
+  - name: visuals
+    label: Visuals
+    slug: visuals
+    enabled: true
+    show_in_header: false
   - name: essays
     label: Essays
     slug: essays
@@ -67,6 +73,10 @@ dock_items:
     url: /
     icon: home
     match: /
+  - label: Video Editing
+    url: /video-editing/
+    icon: film
+    match: /video-editing/,/visuals/
   - label: Creative
     url: /creative/
     icon: pen
@@ -74,43 +84,36 @@ dock_items:
   - label: Projects
     url: /projects/
     icon: code
-    match: /projects/,/visuals/
-  - label: Milestones
-    url: /achievements/
-    icon: award
-    match: /achievements/,/certificates/
-  - label: Reading
-    url: /reading/
-    icon: book
-    match: /reading/
+    match: /projects/
   - label: About
     url: /about/
     icon: user
-    match: /about/,/resume/,/contact/
+    match: /about/,/resume/,/achievements/,/certificates/,/reading/
+  - label: Contact
+    url: /contact/
+    icon: file
+    match: /contact/
 
 # Command Palette (⌘K) quick-jump links.
 palette_links:
   - label: Home
-    meta: Dashboard
+    meta: Overview
     url: /
+  - label: Video Editing
+    meta: Services & Workflow
+    url: /video-editing/
   - label: Creative
-    meta: Poetry · Prose · Essays
+    meta: Video Portfolio & Writing
     url: /creative/
-  - label: Poetry
-    meta: Shelf
-    url: /poetry/
-  - label: Prose
-    meta: Shelf
-    url: /prose/
-  - label: Essays
-    meta: Shelf
-    url: /essays/
+  - label: Video Portfolio
+    meta: Reels & Edits
+    url: /creative/?tab=video
+  - label: Writing
+    meta: Poetry · Prose · Essays
+    url: /creative/?tab=writing
   - label: Projects
-    meta: Builds
+    meta: Side Builds
     url: /projects/
-  - label: Visuals
-    meta: Videos & Images
-    url: /visuals/
   - label: Achievements
     meta: Milestones
     url: /achievements/
@@ -127,8 +130,11 @@ palette_links:
     meta: CV
     url: /resume/
   - label: Contact
-    meta: Write to me
+    meta: Book an edit
     url: /contact/
+  - label: Privacy
+    meta: Analytics note
+    url: /privacy/
 
 # Small UI labels used across templates.
 ui_labels:
@@ -154,6 +160,8 @@ utility_links:
     url: /resume/
   - label: Contact
     url: /contact/
+  - label: Privacy
+    url: /privacy/
 
 social_links:
   - label: LinkedIn

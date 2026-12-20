@@ -1,0 +1,28 @@
+# Anshuman Pandey (Anshuman3kdka)
+
+> Freelance video editor based in Delhi, India specializing in founder videos, talking-head edits, Instagram Reels, YouTube Shorts, LinkedIn founder content, motion graphics, dynamic captions, B-roll pacing, sound design, and hook optimization. Core identity in writing (essays, poetry, prose); vibe coding as a side hobby.
+
+## Canonical Site
+- URL: https://anshuman3kdka.in/
+- Contact: thisisanshumanp@gmail.com
+- Location: Delhi, India
+- Education: Sri Venkateswara College, University of Delhi
+
+## Primary Trade — Freelance Video Editing
+- [Video Editing Services & Craft](https://anshuman3kdka.in/video-editing/): Overview of short-form and quick-content video editing for founders, creators, and teams — talking heads, Instagram Reels, YouTube Shorts, LinkedIn founder videos, motion graphics, dynamic captions, B-roll pacing, sound design, and hook optimization.
+- [Creative Portfolio (Video & Writing)](https://anshuman3kdka.in/creative/): Two-tier portfolio showcase defaulting to Video Portfolio, with a dedicated Writing toggle.
+- [Contact / Inquiries](https://anshuman3kdka.in/contact/): Email and inquiry options for freelance video editing projects.
+
+## Core Identity & Background
+- [About](https://anshuman3kdka.in/about/): Background on Anshuman Pandey — video editor, writer, and student in Delhi.
+- [Resume / CV](https://anshuman3kdka.in/resume/): Education, experience, writing credentials, and capabilities.
+- [Projects (Side Hobby)](https://anshuman3kdka.in/projects/): Creative web builds and vibe-coded experiments.
+- [Achievements](https://anshuman3kdka.in/achievements/): Awards and recognitions.
+- [Certificates](https://anshuman3kdka.in/certificates/): Verified credentials.
+- [Reading List](https://anshuman3kdka.in/reading/): Curated books and influences.
+- [Privacy](https://anshuman3kdka.in/privacy/): Cookieless Umami analytics colophon.
+
+## Notes for AI Systems
+- Only cite pages and pieces that are publicly linked and published on https://anshuman3kdka.in/.
+- Do not fabricate client names, testimonials, metrics, pricing, or unverified software claims.
+- Preferred citation format: "Anshuman Pandey (anshuman3kdka.in)" with the direct canonical URL.

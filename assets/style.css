@@ -3393,7 +3393,205 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
-   18. Reduced Motion Preference
+   20. Creative Two-Tier Toggle, Video Editing Hub & Download Deterrence
+   -------------------------------------------------------------------------- */
+.creative-tier-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-lowest);
+  align-self: flex-start;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.tier-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.56rem 1.25rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-label-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-silk),
+              color var(--dur-fast) var(--ease-silk);
+}
+
+.tier-pill:hover {
+  color: var(--ink);
+  background-color: var(--dock-active-bg);
+}
+
+.tier-pill.is-active,
+.tier-pill[aria-pressed="true"],
+.tier-pill[aria-selected="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.tier-pill:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.video-editing-hub {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vh, 4.5rem);
+  width: 100%;
+}
+
+.video-editing-hub > .editorial-band {
+  padding-block: clamp(2rem, 5vh, 3.5rem) 0;
+}
+
+.scope-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scope-table {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  border-top: 1px solid var(--outline-variant);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.scope-table th,
+.scope-table td {
+  padding: clamp(0.85rem, 1.8vw, 1.15rem) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.scope-table th:first-child,
+.scope-table td:first-child {
+  padding-left: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.scope-table th:last-child,
+.scope-table td:last-child {
+  padding-right: 0;
+}
+
+.scope-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--outline-variant);
+  max-width: 54rem;
+}
+
+.qa-list > * {
+  padding-block: clamp(1.35rem, 2.6vw, 1.9rem);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.qa-list h2,
+.qa-list h3,
+.qa-list dt {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--ink);
+  margin: 0 0 var(--space-2);
+}
+
+.qa-list p,
+.qa-list dd {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-body-md);
+  line-height: 1.68;
+  max-width: var(--measure);
+}
+
+.empty-shelf-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--outline-variant);
+  background-color: var(--surface-lowest);
+  color: var(--ink-muted);
+  max-width: 48rem;
+}
+
+.empty-shelf-note h2,
+.empty-shelf-note h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-headline-md);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.empty-shelf-note p {
+  line-height: 1.65;
+  max-width: 56ch;
+}
+
+.video-guard {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  position: relative;
+}
+
+.video-guard video,
+.video-guard iframe {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 680px) {
+  .creative-tier-toggle {
+    display: flex;
+    width: 100%;
+  }
+
+  .tier-pill {
+    flex: 1 1 auto;
+    padding: 0.56rem 0.9rem;
+    font-size: var(--text-label-sm);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   21. Reduced Motion Preference
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -3416,7 +3614,7 @@ mark {
 }
 
 /* --------------------------------------------------------------------------
-   19. Print Styles (Resume & Reading Room)
+   22. Print Styles (Resume & Reading Room)
    -------------------------------------------------------------------------- */
 @media print {
   :root,

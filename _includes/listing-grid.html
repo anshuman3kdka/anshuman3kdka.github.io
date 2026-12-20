@@ -33,7 +33,8 @@
 {%- for p in site.pages -%}
   {%- if p.name == 'index.md' -%}{%- continue -%}{%- endif -%}
   {%- assign p_draft = p.draft | append: '' | downcase -%}
-  {%- if p.draft == true or p_draft == 'true' -%}{%- continue -%}{%- endif -%}
+  {%- assign p_pub = p.published | append: '' | downcase -%}
+  {%- if p.draft == true or p_draft == 'true' or p.published == false or p_pub == 'false' -%}{%- continue -%}{%- endif -%}
 
   {%- assign matched_cat = '' -%}
   {%- for cat in cats -%}

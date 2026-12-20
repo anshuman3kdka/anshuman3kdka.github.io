@@ -13,8 +13,6 @@ robots: noindex,nofollow
   <url>
     <loc>{{ f.path | absolute_url | xml_escape }}</loc>
     <lastmod>{{ f.modified_time | default: site.time | date_to_xmlschema }}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
   </url>
       {% endif %}
     {% endif %}

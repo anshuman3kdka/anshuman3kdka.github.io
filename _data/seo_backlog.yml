@@ -1,0 +1,109 @@
+# Self-Sustaining Weekly SEO Backlog
+# Update statuses and drop new opportunities from Google Search Console CSV exports into docs/gsc/.
+# Never invent client names, metrics, testimonials, or unverified dates.
+
+canonical_origin: https://anshuman3kdka.in
+positioning:
+  primary_trade: Freelance Video Editing
+  core_identity: Writing (Essays, Poetry, Prose)
+  side_hobby: Vibe Coding / Creative Web Builds
+
+keyword_clusters:
+  - cluster: Core Commercial (Primary Money-Maker)
+    target_url: /video-editing/
+    priority: high
+    status: active
+    keywords:
+      - freelance video editor
+      - short-form video editor
+      - founder video editor
+      - talking head video editor
+      - reels and shorts editor
+  - cluster: Platform & Format Modifiers
+    target_url: /video-editing/
+    priority: high
+    status: active
+    keywords:
+      - high-retention video editor
+      - linkedin video editor
+      - instagram reels editor
+      - youtube shorts editor
+      - founder content editor
+  - cluster: Craft & Stack Modifiers
+    target_url: /video-editing/
+    priority: medium
+    status: queued
+    keywords:
+      - dynamic captions editor
+      - motion graphics for reels
+      - b-roll pacing and sound design
+      - hook optimization for short-form video
+      - podcast clipper
+  - cluster: Identity & Writing Archive
+    target_url: /creative/
+    priority: medium
+    status: held_private
+    note: "Pieces are currently set to published: false until curated and flipped live in Sveltia CMS."
+    keywords:
+      - literary essays
+      - contemporary short prose
+      - modern poetry archive
+  - cluster: Side Hobby & Builds
+    target_url: /projects/
+    priority: low
+    status: queued
+    keywords:
+      - minimal jekyll portfolio
+      - sveltia cms static site
+
+technical_backlog:
+  - id: tech-gsc-verify
+    task: Submit https://anshuman3kdka.in/sitemap.xml in Google Search Console and verify apex property
+    status: pending_owner
+    priority: high
+  - id: tech-cloudflare-headers
+    task: Put free Cloudflare proxy in front of GitHub Pages to add HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+    status: backlog
+    priority: medium
+  - id: tech-cwv-check
+    task: Run PageSpeed Insights mobile check manually (or add free PSI API key) to verify LCP < 2.5s, INP < 200ms, CLS < 0.1
+    status: pending_owner
+    priority: medium
+  - id: tech-video-embeds
+    task: Migrate edited reels to download-protected embeds (Bunny Stream / Vimeo / Cloudflare Stream) with subtle watermark and populate VideoObject fields
+    status: pending_owner
+    priority: high
+  - id: tech-og-image
+    task: Design and upload a dedicated 1200x630 branded Open Graph image for social shares
+    status: backlog
+    priority: low
+  - id: tech-sitemap-videos
+    task: Add sitemap-videos.xml once real hosted portfolio videos are published
+    status: backlog
+    priority: low
+  - id: tech-indexnow
+    task: Optional IndexNow key file and deploy ping for faster Bing/Yandex/Naver indexing
+    status: backlog
+    priority: low
+
+content_backlog:
+  - id: content-case-study-1
+    task: Publish first real short-form video editing case study in visuals/ with thumbnail, upload_date, duration, format_type, and outcome_note
+    status: pending_owner
+    priority: high
+  - id: content-flip-writing
+    task: "Review writing pieces in Sveltia CMS and flip published: true on the ones ready to go live"
+    status: pending_owner
+    priority: medium
+  - id: content-publish-dates
+    task: Backfill real original publish_date values on live writing pieces for accurate sitemap <lastmod> and BlogPosting datePublished
+    status: backlog
+    priority: medium
+  - id: content-internal-links
+    task: Add 1-2 natural contextual links inside each live piece pointing to /video-editing/ or related writing
+    status: backlog
+    priority: medium
+  - id: content-real-reading
+    task: Replace starter items in _data/reading.yml with current real books and essays
+    status: backlog
+    priority: low
