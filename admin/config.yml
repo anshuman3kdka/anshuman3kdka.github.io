@@ -1,0 +1,809 @@
+backend:
+  name: github
+  repo: anshuman3kdka/anshuman3kdka.github.io
+  branch: main
+  # Optional: Uncomment after deploying the official sveltia-cms-auth Cloudflare Worker
+  # for one-click GitHub OAuth sign-in instead of pasting a Personal Access Token.
+  # base_url: https://your-sveltia-auth-worker.workers.dev
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+site_url: https://www.anshuman3kdka.in
+display_url: https://www.anshuman3kdka.in
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+# Reusable elastic media & content block definitions (referenced across collections & pages).
+x-block-types: &elastic_block_types
+  - label: Rich Text Section
+    name: rich_text
+    widget: object
+    summary: "{{fields.heading}}"
+    fields:
+      - { name: heading, label: Heading, widget: string, required: false }
+      - { name: body, label: Body (Markdown), widget: markdown, required: false }
+
+  - label: Image
+    name: image
+    widget: object
+    summary: "Image — {{fields.caption}}"
+    fields:
+      - { name: src, label: Image File, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: true }
+      - { name: alt, label: Alt Text (accessibility), widget: string, required: false }
+      - { name: caption, label: Caption, widget: string, required: false }
+      - { name: width, label: Width, widget: select, options: ["normal", "wide", "full"], default: "normal", required: false }
+
+  - label: Video (Upload MP4/WebM or URL)
+    name: video
+    widget: object
+    summary: "Video — {{fields.caption}}"
+    fields:
+      - { name: src, label: Video File (MP4 / WebM), widget: file, media_folder: /assets/uploads/videos, public_folder: /assets/uploads/videos, required: true, hint: "Upload a short MP4/WebM (< 25MB recommended for GitHub), or paste a direct video URL in the field below." }
+      - { name: poster, label: Poster Thumbnail (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: caption, label: Caption, widget: string, required: false }
+      - { name: width, label: Width, widget: select, options: ["normal", "wide", "full"], default: "wide", required: false }
+      - { name: autoplay, label: Autoplay (muted loop), widget: boolean, default: false, required: false }
+      - { name: loop, label: Loop, widget: boolean, default: false, required: false }
+      - { name: muted, label: Muted, widget: boolean, default: false, required: false }
+
+  - label: Video / Media Embed (YouTube / Vimeo)
+    name: embed
+    widget: object
+    summary: "Embed — {{fields.title}}"
+    fields:
+      - { name: url, label: YouTube / Vimeo / Embed URL, widget: string, required: true, hint: "Paste any normal youtube.com/watch?v=..., youtu.be/..., Shorts, or vimeo.com/... URL." }
+      - { name: title, label: Accessible Title, widget: string, required: false }
+      - { name: caption, label: Caption, widget: string, required: false }
+      - { name: aspect, label: Aspect Ratio, widget: select, options: ["16x9", "4x3", "1x1", "9x16"], default: "16x9", required: false }
+      - { name: width, label: Width, widget: select, options: ["normal", "wide", "full"], default: "wide", required: false }
+
+  - label: Image Gallery
+    name: gallery
+    widget: object
+    summary: "Gallery — {{fields.heading}}"
+    fields:
+      - { name: heading, label: Gallery Heading, widget: string, required: false }
+      - { name: columns, label: Columns (Desktop), widget: select, options: [2, 3, 4], default: 2, required: false }
+      - name: images
+        label: Images
+        widget: list
+        fields:
+          - { name: src, label: Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: true }
+          - { name: alt, label: Alt Text, widget: string, required: false }
+          - { name: caption, label: Caption, widget: string, required: false }
+
+  - label: Pull Quote
+    name: quote
+    widget: object
+    summary: "Quote — {{fields.attribution}}"
+    fields:
+      - { name: text, label: Quote Text, widget: text, required: true }
+      - { name: attribution, label: Attribution, widget: string, required: false }
+
+  - label: Callout / Note Box
+    name: callout
+    widget: object
+    summary: "Callout — {{fields.heading}}"
+    fields:
+      - { name: heading, label: Heading, widget: string, required: false }
+      - { name: body, label: Body, widget: markdown, required: false }
+      - { name: cta_label, label: Button Label (optional), widget: string, required: false }
+      - { name: cta_url, label: Button URL (optional), widget: string, required: false }
+
+  - label: Link Directory Block
+    name: links
+    widget: object
+    summary: "Links — {{fields.heading}}"
+    fields:
+      - { name: heading, label: Heading, widget: string, required: false }
+      - name: items
+        label: Links
+        widget: list
+        fields:
+          - { name: label, label: Title, widget: string, required: true }
+          - { name: description, label: Description, widget: string, required: false }
+          - { name: meta, label: Right Label, widget: string, required: false }
+          - { name: url, label: URL, widget: string, required: true }
+
+  - label: Call to Action Band
+    name: cta
+    widget: object
+    summary: "CTA — {{fields.heading}}"
+    fields:
+      - { name: heading, label: Heading, widget: string, required: false }
+      - { name: body, label: Lead Copy, widget: text, required: false }
+      - { name: primary_label, label: Primary Button Label, widget: string, required: false }
+      - { name: primary_url, label: Primary Button URL, widget: string, required: false }
+      - { name: secondary_label, label: Secondary Button Label, widget: string, required: false }
+      - { name: secondary_url, label: Secondary Button URL, widget: string, required: false }
+
+  - label: Divider Line
+    name: divider
+    widget: object
+    summary: "Divider — {{fields.label}}"
+    fields:
+      - { name: label, label: Optional Tiny Label, widget: string, required: false }
+
+  - label: Spacer (Breathing Room)
+    name: spacer
+    widget: object
+    summary: "Spacer ({{fields.size}})"
+    fields:
+      - { name: size, label: Height, widget: select, options: ["sm", "md", "lg", "xl"], default: "md" }
+
+x-shelf-fields: &shelf_fields
+  - { name: title, label: Title, widget: string, required: true }
+  - { name: eyebrow, label: Eyebrow Label, widget: string, required: false }
+  - { name: lead, label: Intro Copy, widget: text, required: false }
+  - { name: description, label: SEO Description, widget: text, required: false }
+  - { name: layout, label: Layout, widget: hidden, default: listing }
+  - { name: section_categories, label: Categories Included, widget: list, required: false }
+  - { name: show_filters, label: Show Filter Bar, widget: boolean, default: false, required: false }
+  - { name: card_style, label: Card Style, widget: select, options: ["row", "project", "milestone", "cert"], default: "row", required: false }
+  - { name: body, label: Optional Intro Body (Markdown), widget: markdown, required: false }
+  - name: blocks
+    label: Extra Elastic Blocks
+    widget: list
+    required: false
+    types: *elastic_block_types
+
+collections:
+  # ---------------------------------------------------------------------------
+  # 1. Writing & Creative Collections
+  # ---------------------------------------------------------------------------
+  - name: poetry
+    label: Poetry
+    label_singular: Poem
+    folder: poetry
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} — {{publish_date}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
+      - { name: eyebrow, label: Eyebrow / Theme, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: summary, label: Summary / Subtitle, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Poem, widget: markdown }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  - name: prose
+    label: Prose
+    label_singular: Prose Piece
+    folder: prose
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} — {{publish_date}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
+      - { name: eyebrow, label: Eyebrow / Subgenre, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: summary, label: Summary / Subtitle, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Body, widget: markdown }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  - name: essays
+    label: Essays
+    label_singular: Essay
+    folder: essays
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} — {{publish_date}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: author, label: Author, widget: string, default: Anshuman3kdka, required: false }
+      - { name: eyebrow, label: Eyebrow / Topic, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: noindex, label: Noindex, widget: boolean, default: false, required: false }
+      - { name: summary, label: Summary / Subtitle, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Essay Body, widget: markdown }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  # ---------------------------------------------------------------------------
+  # 2. Projects, Visuals & Videos, Achievements, Certificates
+  # ---------------------------------------------------------------------------
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: projects
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} · {{status}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: eyebrow, label: Eyebrow / Category, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: status, label: Status, widget: select, options: ["Active", "Shipped", "In Progress", "Archived"], default: "Active", required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: summary, label: Summary, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: live_url, label: Live URL, widget: string, required: false }
+      - { name: repo_url, label: Repository URL, widget: string, required: false }
+      - { name: tech_stack, label: Tech Stack, widget: list, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - { name: video_url, label: Demo Video / YouTube / Vimeo URL (optional), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Project Write-up, widget: markdown }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  - name: visuals
+    label: Visuals & Videos
+    label_singular: Visual / Video
+    folder: visuals
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} · {{eyebrow}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: eyebrow, label: Format (Reel / Video Essay / Photos), widget: string, default: "Video", required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: summary, label: Summary / Caption, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Poster / Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: video_url, label: Primary Video / YouTube / Vimeo URL, widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Notes / Story, widget: markdown, required: false }
+      - name: blocks
+        label: Media Gallery & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  - name: achievements
+    label: Achievements
+    label_singular: Achievement
+    folder: achievements
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} · {{year}}"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: eyebrow, label: Eyebrow / Category, widget: string, required: false }
+      - { name: event, label: Event, widget: string, required: false }
+      - { name: institution, label: Institution, widget: string, required: false }
+      - { name: result, label: Result / Award, widget: string, required: false }
+      - { name: year, label: Year, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: summary, label: Summary, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - { name: video_url, label: Video / Embed URL (optional), widget: string, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Notes, widget: markdown, required: false }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  - name: certificates
+    label: Certificates
+    label_singular: Certificate Collection
+    folder: certificates
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} ({{eyebrow}})"
+    exclude:
+      - index.md
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
+      - { name: eyebrow, label: Eyebrow / Count, widget: string, required: false }
+      - { name: issuer, label: Issuer, widget: string, required: false }
+      - { name: publish_date, label: Publish Date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: featured_rank, label: Featured Rank, widget: number, value_type: int, required: false }
+      - { name: summary, label: Summary, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: featured_image, label: Featured Image (legacy alias), widget: image, required: false }
+      - name: certificate_list
+        label: Certificates
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Certificate Title, widget: string, required: false }
+          - { name: issuer, label: Issuer, widget: string, required: false }
+          - { name: date, label: Date, widget: string, required: false }
+          - { name: url, label: Verification URL, widget: string, required: false }
+          - { name: credentials, label: Credentials URL (legacy alias), widget: string, required: false }
+          - { name: image, label: Certificate Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+          - { name: details, label: Details, widget: markdown, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: body, label: Additional Notes, widget: markdown, required: false }
+      - name: blocks
+        label: Extra Media & Elastic Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  # ---------------------------------------------------------------------------
+  # 3. Elastic Custom Standalone Pages (build new URLs anytime!)
+  # ---------------------------------------------------------------------------
+  - name: custom_pages
+    label: Custom Pages
+    label_singular: Custom Page
+    folder: custom
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: yaml-frontmatter
+    summary: "{{title}} — {{permalink}}"
+    fields:
+      - { name: title, label: Page Title, widget: string, required: true }
+      - { name: permalink, label: URL Path (e.g. /now/ or /film/), widget: string, required: true, hint: "Start and end with a slash, e.g. /now/." }
+      - { name: eyebrow, label: Eyebrow Label, widget: string, required: false }
+      - { name: summary, label: Subtitle / Lead, widget: text, required: false }
+      - { name: description, label: SEO Description, widget: text, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: noindex, label: Hide from Search Engines, widget: boolean, default: false, required: false }
+      - { name: image, label: Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+      - { name: video_url, label: Header Video / YouTube / Vimeo URL (optional), widget: string, required: false }
+      - { name: layout, label: Layout, widget: hidden, default: piece }
+      - { name: body, label: Body (Markdown, optional), widget: markdown, required: false }
+      - name: blocks
+        label: Elastic Page Blocks
+        widget: list
+        required: false
+        types: *elastic_block_types
+
+  # ---------------------------------------------------------------------------
+  # 4. Core Page Content & Copy (100% editable!)
+  # ---------------------------------------------------------------------------
+  - name: page_copy
+    label: Page Copy & Blocks
+    files:
+      - name: home_copy
+        label: Home Page
+        file: _data/home.yml
+        fields:
+          - name: hero
+            label: Hero Opening
+            widget: object
+            fields:
+              - { name: manifesto, label: Manifesto Headline, widget: text }
+              - { name: lead, label: Lead Copy (blank = uses Site Tagline), widget: text, required: false }
+              - { name: primary_cta_label, label: Primary Button Label, widget: string }
+              - { name: primary_cta_url, label: Primary Button URL, widget: string }
+              - { name: secondary_cta_label, label: Search Button Label, widget: string }
+          - name: selected_writing
+            label: Selected Writing Band
+            widget: object
+            fields:
+              - { name: enabled, label: Show Section, widget: boolean, default: true }
+              - { name: title, label: Heading, widget: string }
+              - { name: lead, label: Subheading, widget: string }
+              - { name: cta_label, label: Link Label, widget: string }
+              - { name: cta_url, label: Link URL, widget: string }
+              - { name: max_items, label: Number of Pieces, widget: number, value_type: int, default: 5 }
+          - name: quote_stage
+            label: Pull-Quote Stage
+            widget: object
+            fields:
+              - { name: enabled, label: Show Section, widget: boolean, default: true }
+              - { name: prev_label, label: Previous Label, widget: string, default: Prev }
+              - { name: next_label, label: Next Label, widget: string, default: Next }
+          - name: rooms_section
+            label: Index of Rooms Header
+            widget: object
+            fields:
+              - { name: enabled, label: Show Section, widget: boolean, default: true }
+              - { name: title, label: Heading, widget: string }
+              - { name: lead, label: Subheading, widget: string }
+          - name: roulette
+            label: Archive Roulette Band
+            widget: object
+            fields:
+              - { name: enabled, label: Show Section, widget: boolean, default: true }
+              - { name: title, label: Heading, widget: string }
+              - { name: lead, label: Subheading, widget: text }
+              - { name: button_label, label: Button Label, widget: string }
+              - { name: button_again_label, label: Button Label After First Roll, widget: string }
+              - { name: ready_status, label: Ready Status Line, widget: string }
+              - { name: open_label, label: Open Piece Link Label, widget: string }
+          - name: extra_blocks
+            label: Extra Elastic Blocks (Videos, Photos, Notes, CTAs)
+            widget: list
+            required: false
+            types: *elastic_block_types
+
+      - name: home_rooms
+        label: Home Index of Rooms
+        file: _data/home_cards.yml
+        fields:
+          - name: cards
+            label: Rooms
+            widget: list
+            summary: "{{fields.title}} ({{fields.link_url}})"
+            fields:
+              - { name: type, label: Internal Type, widget: string, required: false }
+              - { name: title, label: Room Title, widget: string }
+              - { name: description, label: One-line Description, widget: text }
+              - { name: link_text, label: Link Text (optional), widget: string, required: false }
+              - { name: link_url, label: URL Path, widget: string }
+              - { name: count_key, label: Auto Count Source, widget: select, options: ["", "creative", "poetry", "prose", "essays", "projects", "visuals", "achievements", "certificates", "reading"], required: false }
+              - { name: custom_count_label, label: Custom Right Label (overrides auto count), widget: string, required: false }
+              - { name: enabled, label: Visible on Home, widget: boolean, default: true }
+
+      - name: home_quote_rotator
+        label: Desk Quotes Rotator
+        file: _data/home_quote_rotator.yml
+        fields:
+          - { name: enabled, label: Enabled, widget: boolean, default: true }
+          - { name: quotes, label: Quotes, widget: list }
+
+      - name: about_copy
+        label: About Page
+        file: _data/about.yml
+        fields:
+          - { name: portrait_image, label: Portrait Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+          - { name: portrait_alt, label: Portrait Alt Text, widget: string, required: false }
+          - { name: portrait_caption, label: Portrait Caption, widget: string, required: false }
+          - { name: hero_title, label: Headline, widget: text }
+          - { name: bio, label: Bio Paragraphs (Markdown), widget: markdown }
+          - name: actions
+            label: Action Buttons
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Button Label, widget: string }
+              - { name: url, label: URL, widget: string }
+              - { name: style, label: Style, widget: select, options: ["primary", "ghost", "brass"], default: "ghost" }
+          - name: desk_section
+            label: Currently on the Desk Section
+            widget: object
+            fields:
+              - { name: enabled, label: Show Section, widget: boolean, default: true }
+              - { name: title, label: Heading, widget: string }
+              - { name: lead, label: Subheading, widget: string }
+              - name: items
+                label: Desk Notes
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: tag, label: Right Label, widget: string, required: false }
+                  - { name: url, label: Optional Link URL, widget: string, required: false }
+          - name: extra_blocks
+            label: Extra Elastic Blocks
+            widget: list
+            required: false
+            types: *elastic_block_types
+
+      - name: contact_copy
+        label: Contact Page
+        file: _data/contact.yml
+        fields:
+          - { name: eyebrow, label: Eyebrow Label, widget: string }
+          - { name: title, label: Headline, widget: text }
+          - { name: lead, label: Lead Copy, widget: text }
+          - name: cards
+            label: Contact Cards
+            widget: list
+            fields:
+              - { name: badge, label: Badge Label, widget: string }
+              - { name: badge_style, label: Badge Color, widget: select, options: ["brass", "sage", "muted"], default: "muted" }
+              - { name: auto_source, label: Auto-fill from Site Settings (optional), widget: select, options: ["", "email", "linkedin", "review", "location"], required: false }
+              - { name: title, label: Custom Title (blank if auto-filled), widget: string, required: false }
+              - { name: body, label: Description, widget: text }
+              - { name: link_text, label: Link Label (optional), widget: string, required: false }
+              - { name: url, label: Custom URL (blank if auto-filled), widget: string, required: false }
+          - name: extra_blocks
+            label: Extra Elastic Blocks
+            widget: list
+            required: false
+            types: *elastic_block_types
+
+      - name: resume_copy
+        label: Resume / CV Page
+        file: _data/resume.yml
+        fields:
+          - { name: eyebrow, label: Eyebrow Label, widget: string }
+          - { name: name, label: Full Name, widget: string }
+          - { name: print_label, label: Print Button Label, widget: string }
+          - { name: summary_title, label: Summary Heading, widget: string }
+          - { name: summary, label: Professional Summary, widget: text }
+          - name: main_sections
+            label: Main Sections (Experience, Leadership, Projects...)
+            widget: list
+            fields:
+              - { name: title, label: Section Heading, widget: string }
+              - name: items
+                label: Entries
+                widget: list
+                fields:
+                  - { name: heading, label: Organization / Role Title, widget: string }
+                  - { name: date, label: Date Range, widget: string, required: false }
+                  - { name: meta, label: Sub-line (Role · Location), widget: string, required: false }
+                  - { name: url, label: Optional Link URL, widget: string, required: false }
+                  - { name: bullets, label: Bullet Points, widget: list, required: false }
+          - { name: education_title, label: Education Heading, widget: string }
+          - name: education
+            label: Education
+            widget: list
+            fields:
+              - { name: school, label: Institution, widget: string }
+              - { name: meta, label: Degree & Years, widget: string, required: false }
+              - { name: note, label: Details, widget: text, required: false }
+          - { name: skills_title, label: Skills Heading, widget: string }
+          - name: skill_groups
+            label: Skill Groups
+            widget: list
+            fields:
+              - { name: label, label: Group Label, widget: string }
+              - { name: tags, label: Skills, widget: list }
+          - { name: links_title, label: Links Heading, widget: string }
+          - name: quick_links
+            label: Quick Links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: extra_blocks
+            label: Extra Elastic Blocks
+            widget: list
+            required: false
+            types: *elastic_block_types
+
+      - name: reading
+        label: Reading List Page
+        file: _data/reading.yml
+        fields:
+          - { name: page_title, label: Page Heading, widget: string }
+          - { name: page_lead, label: Lead Copy, widget: text }
+          - { name: recommend_cta_label, label: Recommend Button Label, widget: string }
+          - { name: empty_message, label: Empty State Message, widget: string }
+          - name: items
+            label: Books & Influences
+            widget: list
+            summary: "{{fields.title}} — {{fields.author}} ({{fields.status}})"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: author, label: Author, widget: string }
+              - { name: category, label: Category (Fiction / Non-Fiction / Essay), widget: string, required: false }
+              - { name: status, label: Status, widget: select, options: ["Reading", "Read", "Queue"], default: "Queue" }
+              - { name: note, label: Note, widget: text, required: false }
+              - { name: url, label: Link URL (optional), widget: string, required: false }
+              - { name: cover_image, label: Cover Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+          - name: extra_blocks
+            label: Extra Elastic Blocks
+            widget: list
+            required: false
+            types: *elastic_block_types
+
+      - name: not_found
+        label: 404 Page
+        file: _data/not_found.yml
+        fields:
+          - { name: code, label: Display Code, widget: string, default: "404" }
+          - { name: title, label: Headline, widget: string }
+          - { name: lead, label: Lead Copy, widget: text }
+          - { name: search_label, label: Search Button Label, widget: string }
+          - { name: dice_label, label: Random Read Button Label, widget: string }
+          - { name: status_line, label: Status Line, widget: string }
+          - name: quick_links
+            label: Quick Links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+
+  # ---------------------------------------------------------------------------
+  # 5. Shelf Landing Pages (Headers, Leads, Filters & Elastic Blocks)
+  # ---------------------------------------------------------------------------
+  - name: shelf_pages
+    label: Shelf Landing Pages
+    files:
+      - { name: shelf_creative, label: Creative Writing Shelf, file: creative/index.md, fields: *shelf_fields }
+      - { name: shelf_poetry, label: Poetry Shelf, file: poetry/index.md, fields: *shelf_fields }
+      - { name: shelf_prose, label: Prose Shelf, file: prose/index.md, fields: *shelf_fields }
+      - { name: shelf_essays, label: Essays Shelf, file: essays/index.md, fields: *shelf_fields }
+      - { name: shelf_projects, label: Projects Shelf, file: projects/index.md, fields: *shelf_fields }
+      - { name: shelf_visuals, label: Visuals & Videos Shelf, file: visuals/index.md, fields: *shelf_fields }
+      - { name: shelf_achievements, label: Achievements Shelf, file: achievements/index.md, fields: *shelf_fields }
+      - { name: shelf_certificates, label: Certificates Shelf, file: certificates/index.md, fields: *shelf_fields }
+
+  # ---------------------------------------------------------------------------
+  # 6. Global Site Settings, Navigation, UI Copy & Theme Colors
+  # ---------------------------------------------------------------------------
+  - name: settings
+    label: Site Settings & Theme
+    files:
+      - name: site_yml
+        label: Global Identity, Nav & Labels
+        file: _data/site.yml
+        fields:
+          - { name: site_title, label: Site Title, widget: string }
+          - { name: site_description, label: Global SEO Description, widget: text, required: false }
+          - { name: site_tagline, label: Site Tagline, widget: text }
+          - { name: brand_url, label: Brand URL, widget: string }
+          - { name: availability_status, label: Availability Status, widget: string, required: false }
+          - { name: search_placeholder, label: Search Placeholder, widget: string, required: false }
+          - { name: social_image, label: Default Social / OG Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
+          - { name: footer_heading, label: Footer Heading, widget: string, required: false }
+          - { name: footer_review_url, label: Footer Review URL, widget: string, required: false }
+          - { name: footer_review_cta, label: Footer Review Button, widget: string, required: false }
+          - { name: footer_contact_cta, label: Footer Contact Button, widget: string, required: false }
+          - { name: footer_contact_url, label: Footer Contact URL, widget: string, required: false }
+          - { name: footer_location_prefix, label: Footer Location Prefix, widget: string, required: false }
+          - { name: footer_copyright_prefix, label: Footer Copyright Prefix, widget: string, required: false }
+          - { name: footer_note, label: Footer Note, widget: string, required: false }
+          - { name: contact_email, label: Contact Email, widget: string, required: false }
+          - { name: location, label: Location, widget: string, required: false }
+          - name: dock_items
+            label: Floating Bottom Dock Items
+            widget: list
+            summary: "{{fields.label}} → {{fields.url}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+              - { name: icon, label: Icon, widget: select, options: ["home", "pen", "code", "award", "book", "user", "film", "image", "layers", "globe", "file", "mail", "sparkles"], default: "home" }
+              - { name: match, label: Active URL Match (comma-separated), widget: string, required: false }
+          - name: palette_links
+            label: Command Palette (⌘K) Quick Links
+            widget: list
+            summary: "{{fields.label}} — {{fields.url}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: meta, label: Right Sub-label, widget: string, required: false }
+              - { name: url, label: URL, widget: string }
+          - name: utility_links
+            label: Footer Utility Links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: social_links
+            label: Social Links
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: URL, widget: string }
+          - name: content_sections
+            label: Registered Content Sections
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: label, label: Label, widget: string }
+              - { name: slug, label: Slug, widget: string }
+              - { name: enabled, label: Enabled, widget: boolean, default: true }
+              - { name: show_in_header, label: Show in Header, widget: boolean, default: true }
+          - name: ui_labels
+            label: Misc UI Labels
+            widget: object
+            fields:
+              - { name: search_button, label: Search Button, widget: string, required: false }
+              - { name: random_read, label: Random Read Label, widget: string, required: false }
+              - { name: random_read_meta, label: Random Read Sub-label, widget: string, required: false }
+              - { name: roll_dice, label: Roll the Dice, widget: string, required: false }
+              - { name: copy_link, label: Copy Link, widget: string, required: false }
+              - { name: previous, label: Previous, widget: string, required: false }
+              - { name: next, label: Next, widget: string, required: false }
+              - { name: home, label: Home, widget: string, required: false }
+              - { name: all_prefix, label: All Prefix, widget: string, required: false }
+              - { name: theme_to_light, label: Switch to Vellum Label, widget: string, required: false }
+              - { name: theme_to_dark, label: Switch to Nocturne Label, widget: string, required: false }
+              - { name: audio_label, label: Audio Button Label, widget: string, required: false }
+          - name: analytics
+            label: Analytics (Umami)
+            widget: object
+            fields:
+              - { name: enabled, label: Enabled, widget: boolean, default: true }
+              - { name: provider, label: Provider, widget: string, default: umami }
+              - { name: umami_website_id, label: Umami Website ID, widget: string, required: false }
+              - { name: script_src, label: Script URL, widget: string, required: false }
+
+      - name: theme
+        label: Theme Colors & Sizing
+        file: _data/theme.yml
+        fields:
+          - { name: default_theme, label: Default Theme, widget: select, options: ["nocturne", "vellum"], default: "nocturne" }
+          - name: themes
+            label: Color Polarities
+            widget: object
+            fields:
+              - name: nocturne
+                label: Nocturne (Night)
+                widget: object
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: background_color, label: Background, widget: color }
+                  - { name: surface_color, label: Surface, widget: color }
+                  - { name: ink_color, label: Primary Ink, widget: color }
+                  - { name: muted_color, label: Muted Ink, widget: color }
+                  - { name: accent_color, label: Brass Accent, widget: color }
+              - name: vellum
+                label: Daylight Vellum (Day)
+                widget: object
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: background_color, label: Background, widget: color }
+                  - { name: surface_color, label: Surface, widget: color }
+                  - { name: ink_color, label: Primary Ink, widget: color }
+                  - { name: muted_color, label: Muted Ink, widget: color }
+                  - { name: accent_color, label: Brass Accent, widget: color }
+          - { name: base_font_size, label: Base Font Size (e.g. 16px), widget: string }
+          - { name: content_max_width, label: Content Max Width (e.g. 1120px), widget: string }

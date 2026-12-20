@@ -1,0 +1,53 @@
+<div id="command-palette" class="palette-backdrop" data-palette-backdrop hidden>
+  <div class="palette-modal" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+    <h2 id="palette-title" class="sr-only">Command palette and search</h2>
+
+    <div class="palette-header">
+      {% include icons.html name='search' size=18 %}
+      <input
+        type="search"
+        class="palette-input"
+        data-palette-input
+        placeholder="{{ site.data.site.search_placeholder | default: 'Search essays, poetry, prose, projects, milestones...' | escape }}"
+        aria-label="Search site"
+        autocomplete="off"
+        spellcheck="false">
+      <button type="button" class="palette-close" data-close-palette aria-label="Close command palette">
+        <kbd class="palette-kbd">ESC</kbd>
+      </button>
+    </div>
+
+    <div class="palette-list" data-palette-body>
+      <p class="sr-only" data-palette-status aria-live="polite"></p>
+      <div class="palette-results" data-palette-results aria-live="polite"></div>
+
+      <div class="palette-group" data-palette-quick-links>
+        <p class="palette-group-label">Quick jump</p>
+        {%- assign p_links = site.data.site.palette_links -%}
+        {%- if p_links and p_links.size > 0 -%}
+          {%- for p_link in p_links -%}
+            {%- assign p_url = p_link.url | default: '/' | strip -%}
+            {%- assign p_ext = false -%}
+            {%- if p_url contains '://' -%}{%- assign p_ext = true -%}{%- endif -%}
+            <a class="palette-item" href="{% if p_ext %}{{ p_url | escape }}{% else %}{{ p_url | relative_url | escape }}{% endif %}"{% if p_ext %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              <span>{{ p_link.label | escape }}</span>
+              {%- if p_link.meta and p_link.meta != '' -%}
+                <span class="palette-item-meta">{{ p_link.meta | escape }}</span>
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        {%- endif -%}
+        <button type="button" class="palette-item" data-random-read aria-describedby="random-read-status-global">
+          <span>{{ site.data.site.ui_labels.random_read | default: 'Random Read' | escape }}</span>
+          <span class="palette-item-meta">{{ site.data.site.ui_labels.random_read_meta | default: 'Roll the dice' | escape }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="palette-footer">
+      <span><kbd class="palette-kbd">↑↓</kbd> navigate</span>
+      <span><kbd class="palette-kbd">↵</kbd> open</span>
+      <span><kbd class="palette-kbd">ESC</kbd> close</span>
+    </div>
+  </div>
+</div>

@@ -1,7 +1,7 @@
 ---
-display_title: Hansraj College
-title: 1st Place in the Tabula Rasa storywriting competition
+title: Hansraj College
 eyebrow: Creative Writing
-details: 1st Place in the Tabula Rasa storywriting competition
+noindex: false
+draft: false
+publish_date: 2026-04-15T00:00:00Z
 ---
-1st Place in the Tabula Rasa storywriting competition

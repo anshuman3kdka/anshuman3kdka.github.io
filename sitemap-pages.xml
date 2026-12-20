@@ -5,15 +5,29 @@ robots: noindex,nofollow
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% assign now_ts = site.time | date: '%s' | plus: 0 %}
   {% assign sorted_pages = site.pages | sort: 'url' %}
   {% for p in sorted_pages %}
-    {% unless p.url contains '/404' or p.sitemap == false %}
+    {% assign is_future = false %}
+    {% if p.publish_date and p.publish_date != '' %}
+      {% assign pub_ts = p.publish_date | date: '%s' | plus: 0 %}
+      {% if pub_ts > now_ts %}
+        {% assign is_future = true %}
+      {% endif %}
+    {% endif %}
+    {% assign is_noindex = false %}
+    {% if p.noindex == true or p.robots contains 'noindex' %}
+      {% assign is_noindex = true %}
+    {% endif %}
+    {% unless p.url contains '/404' or p.url contains '/admin' or p.url contains '/search/' or p.draft == true or is_future or is_noindex or p.sitemap == false %}
+      {% if p.url %}
   <url>
     <loc>{{ p.url | absolute_url | xml_escape }}</loc>
-    <lastmod>{{ p.last_modified_at | default: p.date | default: site.time | date_to_xmlschema }}</lastmod>
+    <lastmod>{{ p.last_modified_at | default: p.publish_date | default: p.date | default: site.time | date_to_xmlschema }}</lastmod>
     <changefreq>{% if p.url == '/' %}daily{% elsif p.url contains '/contact/' %}monthly{% else %}weekly{% endif %}</changefreq>
-    <priority>{% if p.url == '/' %}1.0{% elsif p.url contains '/index/' %}0.7{% else %}0.8{% endif %}</priority>
+    <priority>{% if p.url == '/' %}1.0{% elsif p.name == 'index.md' %}0.7{% else %}0.8{% endif %}</priority>
   </url>
+      {% endif %}
     {% endunless %}
   {% endfor %}
 </urlset>

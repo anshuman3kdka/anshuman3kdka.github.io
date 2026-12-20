@@ -1,5 +1,22 @@
-primary_color: "#163a2a"
-accent_color: "#d3b277"
-background_color: "#0d1f17"
+default_theme: nocturne
+themes:
+  nocturne:
+    label: Nocturne
+    background_color: "#1D0814"
+    surface_color: "#250B1A"
+    ink_color: "#F3ECE7"
+    muted_color: "#C2ABB7"
+    accent_color: "#E8C5A0"
+  vellum:
+    label: Daylight Vellum
+    background_color: "#F6F1EA"
+    surface_color: "#FAF7F2"
+    ink_color: "#2A0B1C"
+    muted_color: "#6A4E5C"
+    accent_color: "#7B3E2B"
+primary_color: "#F3ECE7"
+accent_color: "#E8C5A0"
+background_color: "#1D0814"
+surface_color: "#250B1A"
 base_font_size: 16px
-content_max_width: 1240px
+content_max_width: 1120px

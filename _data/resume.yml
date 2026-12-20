@@ -1,0 +1,94 @@
+# Complete editable Resume / CV (/resume/).
+eyebrow: Curriculum Vitae
+name: Anshuman Pandey
+print_label: Print / PDF
+summary_title: Professional Summary
+summary: >-
+  A first-year B.Com (Hons) learner at Sri Venkateswara College bringing energy into every project while building expertise in core business concepts. Interested in how brands communicate, with attention turning toward narrative-driven approaches in marketing. Active across student groups focused on consulting, finance, and promotion—shaping abilities where numbers meet online engagement—alongside independent writing assignments across platforms. Exploring opportunities to apply composition, elementary analytics, and strategic planning within fast-moving internship settings.
+
+main_sections:
+  - title: Extracurricular & Leadership
+    items:
+      - heading: 180 Degrees Consulting, Sri Venkateswara College
+        date: Sep 2025 – Present
+        meta: Junior Consultant · New Delhi, India
+        url: ""
+        bullets:
+          - Collaborate with a team of student consultants to provide strategic recommendations for non-profits and social enterprises.
+          - Conduct foundational market research and assist in basic data analysis to identify operational bottlenecks and growth opportunities.
+          - Participate in monthly problem-solving workshops to develop business analysis and structured thinking skills.
+      - heading: MAC - The Marketing Club, SVC
+        date: Sep 2025 – Present
+        meta: Member · New Delhi, India
+        url: ""
+        bullets:
+          - Contribute to brainstorming sessions for student-led marketing and advertising campaigns.
+          - Assist in developing promotional strategies and communication materials for campus events, enhancing understanding of consumer engagement.
+      - heading: Petrichor - The Creative Writing Society, SVC
+        date: Sep 2025 – Present
+        meta: Member · New Delhi, India
+        url: ""
+        bullets:
+          - Author creative and technical pieces, contributing to the society's publications and digital platforms.
+          - Collaborate with peers in editorial processes, refining skills in news writing, web content creation, and critical research.
+      - heading: Bluechip Finance and Investment Society
+        date: Sep 2025 – Feb 2026
+        meta: Member · New Delhi, India
+        url: ""
+        bullets:
+          - Participated in monthly seminars and discussions focused on financial markets, investment strategies, and corporate finance.
+          - Gained introductory exposure to financial analysis and the interpretation of fundamental market data.
+  - title: Projects & Freelance
+    items:
+      - heading: Freelance Content Creator & Writer
+        date: 2025 – Present
+        meta: Anshuman3kdka
+        url: /
+        bullets:
+          - Manage a personal portfolio website offering services in ghostwriting, copywriting, and blogging.
+          - Draft, edit, and publish web content, focusing on storytelling and digital communication.
+          - Independently research industry trends, including the impact of AI on content creation, to deliver relevant and engaging copy for diverse audiences.
+
+education_title: Education
+education:
+  - school: Sri Venkateswara College, University of Delhi
+    meta: Bachelor of Commerce (B.Com Hons) · 2025 – Present
+    note: "New Delhi, India. Coursework: Business Organization, Financial Accounting, Microeconomics."
+  - school: City Montessori School
+    meta: Higher Secondary Certificate (Commerce)
+    note: "Lucknow, India. Focus: Business, Commerce, and General Studies."
+
+skills_title: Skills
+skill_groups:
+  - label: Business & Analysis
+    tags:
+      - Market Research
+      - Data Analysis
+      - Financial Concepts
+      - Business Strategy
+  - label: Content & Communication
+    tags:
+      - Copywriting
+      - Ghostwriting
+      - Blogging
+      - Web Writing
+      - Technical Writing
+      - Storytelling
+  - label: Soft Skills
+    tags:
+      - Problem Solving
+      - Adaptability
+      - English Proficiency
+      - Teamwork
+
+links_title: Links
+quick_links:
+  - label: Achievements
+    url: /achievements/
+  - label: Certificates
+    url: /certificates/
+  - label: Contact
+    url: /contact/
+
+# Elastic placeholder blocks displayed below the Resume.
+extra_blocks: []

@@ -1,23 +1,23 @@
 ---
 title: Search
-description: Search all essays, prose, poetry, projects, and achievements.
+description: Search essays, poetry, prose, projects, achievements, and certificates.
+noindex: true
 ---
 
-<section class="section search-page" aria-label="Search">
-  <header class="search-page-header">
-    <p class="page-lede">Find writing and projects quickly.</p>
-  </header>
+<section class="search-page bento-section" aria-labelledby="search-title">
+  <div class="bento-tile bento-tile--elevated">
+    <h1 class="hero-title" id="search-title">Search the archive</h1>
+    <p class="hero-lead">{{ site.data.site.search_placeholder | default: 'Find writing, projects, achievements, and certificates quickly.' | escape }}</p>
 
-  <div class="search-surface">
     <form role="search" class="search-input-wrap" data-search-form>
-      <label class="search-label" for="site-search-input">Search the site</label>
+      <label class="sr-only" for="site-search-input">Search the site</label>
       <input
         id="site-search-input"
         class="search-input"
         type="search"
         name="q"
         autocomplete="off"
-        placeholder="Try: Poetry"
+        placeholder="Try: horror, poetry, Delhi, or Google AI..."
         data-search-input
         data-search-index-url="{{ '/search-index.json' | relative_url }}"
         aria-describedby="search-live-region"
@@ -25,10 +25,18 @@ description: Search all essays, prose, poetry, projects, and achievements.
       >
     </form>
 
-    <p class="search-hint">Tip: use 2+ letters. Multiple words work too, and your search stays in the URL for sharing.</p>
-    <p class="search-live" id="search-live-region" data-search-live aria-live="polite"></p>
-    <ul class="search-results" data-search-results></ul>
-  </div>
-</section>
+    <div class="filter-bar" role="group" aria-label="Filter search results by section" data-search-filters>
+      <button class="filter-chip is-active" type="button" data-search-filter="all" aria-pressed="true">All</button>
+      <button class="filter-chip" type="button" data-search-filter="essays" aria-pressed="false">Essays</button>
+      <button class="filter-chip" type="button" data-search-filter="poetry" aria-pressed="false">Poetry</button>
+      <button class="filter-chip" type="button" data-search-filter="prose" aria-pressed="false">Prose</button>
+      <button class="filter-chip" type="button" data-search-filter="projects" aria-pressed="false">Projects</button>
+      <button class="filter-chip" type="button" data-search-filter="achievements" aria-pressed="false">Achievements</button>
+      <button class="filter-chip" type="button" data-search-filter="certificates" aria-pressed="false">Certificates</button>
+    </div>
 
-<script type="module" src="{{ '/assets/search.js' | relative_url }}"></script>
+    <p class="search-status" id="search-live-region" data-search-live data-search-status aria-live="polite">Type at least 2 characters to search, or press ⌘K from any page.</p>
+  </div>
+
+  <ul class="search-results" data-search-results></ul>
+</section>

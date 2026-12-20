@@ -1,0 +1,20 @@
+# Every word on the custom 404 page (/404.html).
+code: "404"
+title: This page wandered off the shelf.
+lead: Maybe the link moved, maybe I renamed a folder between lectures, or maybe this piece is still arguing with itself in drafts.
+search_label: Search the archive
+dice_label: Roll the Dice
+status_line: Or pick a room that still exists.
+quick_links:
+  - label: Home
+    url: /
+  - label: Creative
+    url: /creative/
+  - label: Projects
+    url: /projects/
+  - label: Achievements
+    url: /achievements/
+  - label: Reading
+    url: /reading/
+  - label: About
+    url: /about/

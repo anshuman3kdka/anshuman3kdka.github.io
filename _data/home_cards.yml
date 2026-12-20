@@ -1,6 +1,59 @@
+# Index of Rooms displayed on the Home page.
+# Set enabled: false to hide a room, reorder to move it, or add new rooms pointing to any URL.
 cards:
-  - type: Horror
-    title: A Letter to You (Red Pen Edit)
-    description: Not every letter is meant to comfort you.
-    link_text: Read prose
-    link_url: https://anshuman3kdka.in/prose/A_letter_to_you/
+  - type: Archive
+    title: Creative Writing
+    description: Poetry, prose, essays, and literary autopsies collected under one roof.
+    link_text: Open creative shelf
+    link_url: /creative/
+    count_key: creative
+    custom_count_label: ""
+    enabled: true
+  - type: Build
+    title: Software & Builds
+    description: Things built between lectures while learning what the buttons do.
+    link_text: View projects
+    link_url: /projects/
+    count_key: projects
+    custom_count_label: ""
+    enabled: true
+  - type: Milestones
+    title: Achievements
+    description: Competitions, recognitions, and progress markers pinned to the desk.
+    link_text: See milestones
+    link_url: /achievements/
+    count_key: achievements
+    custom_count_label: ""
+    enabled: true
+  - type: Credentials
+    title: Certificates
+    description: Completed courses, notes, and verified learning records.
+    link_text: View records
+    link_url: /certificates/
+    count_key: certificates
+    custom_count_label: ""
+    enabled: true
+  - type: Shelf
+    title: Reading List
+    description: Books, essays, and craft influences on the bedside stack.
+    link_text: Browse shelf
+    link_url: /reading/
+    count_key: reading
+    custom_count_label: ""
+    enabled: true
+  - type: Profile
+    title: About & Resume
+    description: Delhi student, writer, and occasional vibe-coder. CV and contact.
+    link_text: Read about me
+    link_url: /about/
+    count_key: ""
+    custom_count_label: Profile
+    enabled: true
+  - type: Visuals
+    title: Visuals & Reels
+    description: Photography, video essays, edits, and visual experiments.
+    link_text: Open visuals
+    link_url: /visuals/
+    count_key: visuals
+    custom_count_label: ""
+    enabled: false

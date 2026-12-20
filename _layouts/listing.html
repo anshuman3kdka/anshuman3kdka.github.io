@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<div class="container">
+  <section class="bento-section">
+    <div class="bento-tile bento-tile--elevated listing-hero">
+      <div class="tile-head">
+        {%- if page.eyebrow and page.eyebrow != '' -%}
+          <span class="piece-badge piece-badge--brass">{{ page.eyebrow | escape }}</span>
+        {%- else -%}
+          <span class="piece-badge piece-badge--muted">Archive</span>
+        {%- endif -%}
+        <a class="btn btn--ghost btn--sm" href="{{ '/' | relative_url }}">
+          {% include icons.html name='arrow-left' size=14 %}
+          <span>Home</span>
+        </a>
+      </div>
+
+      <h1 class="hero-title">{{ page.title | escape }}</h1>
+
+      {%- assign listing_lead = page.lead | default: page.description -%}
+      {%- if listing_lead and listing_lead != '' -%}
+        <p class="hero-lead">{{ listing_lead | escape }}</p>
+      {%- endif -%}
+
+      <div class="hero-actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          data-random-read
+          aria-describedby="random-read-status-global">
+          {% include icons.html name='dice' size=15 %}
+          <span>Roll the Dice</span>
+        </button>
+        <button
+          type="button"
+          class="btn btn--ghost btn--sm"
+          data-open-palette
+          aria-haspopup="dialog"
+          aria-controls="command-palette">
+          {% include icons.html name='search' size=15 %}
+          <span>Search archive</span>
+          <kbd class="palette-kbd" aria-hidden="true">⌘K</kbd>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {%- assign trimmed_content = content | strip -%}
+  {%- if trimmed_content != '' -%}
+    <section class="bento-section">
+      {{ content }}
+    </section>
+  {%- endif -%}
+
+  {% include listing-grid.html %}
+
+  {% include blocks.html items=page.blocks %}
+</div>

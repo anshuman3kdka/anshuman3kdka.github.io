@@ -5,8 +5,27 @@ import yaml from 'js-yaml';
 const root = process.cwd();
 
 const contentExtensions = new Set(['.md', '.html']);
-const ignoredDirs = new Set(['.git', 'node_modules', '.jekyll-cache', 'assets', 'scripts']);
-const defaultTopLevel = ['poetry', 'prose', 'essays', 'projects', 'achievements', 'creative', 'certificates'];
+const ignoredDirs = new Set([
+  '.git',
+  '.bundle',
+  '.jekyll-cache',
+  '.sass-cache',
+  'node_modules',
+  'vendor',
+  '_site',
+  'assets',
+  'scripts',
+  'admin',
+]);
+
+const defaultTopLevel = ['poetry', 'prose', 'essays', 'projects', 'visuals', 'achievements', 'creative', 'certificates', 'custom'];
+const meaningfulPageFiles = new Set([
+  'about/index.md',
+  'contact/index.md',
+  'resume/index.md',
+  'reading/index.md',
+]);
+
 const siteDataRaw = await fs.readFile(path.join(root, '_data', 'site.yml'), 'utf8');
 const siteData = yaml.load(siteDataRaw) || {};
 const dynamicTopLevel = (Array.isArray(siteData.dynamic_sections) ? siteData.dynamic_sections : [])
@@ -35,7 +54,7 @@ const walk = async (dir) => {
   return files;
 };
 
-const extractFrontMatter = async (text) => {
+const extractFrontMatter = (text) => {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!match) return { data: {}, body: text };
 
@@ -48,10 +67,18 @@ const extractFrontMatter = async (text) => {
   }
 };
 
-const toIsoString = (value) => {
+const toIsoDate = (value) => {
   if (!value) return null;
-  const date = new Date(value instanceof Date ? value : String(value));
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return null;
+    return value.toISOString().slice(0, 10);
+  }
+  const raw = String(value).trim();
+  if (!raw) return null;
+  const ymd = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (ymd) return ymd[1];
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 };
 
 const categoryFromPath = (relativePath) => relativePath.split('/')[0];
@@ -65,30 +92,28 @@ const toUrl = (relativePath, frontMatterData) => {
 
   const parsed = path.parse(relativePath);
   const ext = parsed.ext.toLowerCase();
+  const dirPart = parsed.dir ? `${parsed.dir}/` : '';
 
   if (ext === '.html') {
-    if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-    return `/${parsed.dir}/${parsed.base}`.replace(/\/+/g, '/').replace(/\/\//g, '/');
+    if (parsed.name === 'index') return `/${dirPart}`.replace(/\/+/g, '/');
+    return `/${dirPart}${parsed.base}`.replace(/\/+/g, '/');
   }
 
-  // Jekyll 'pretty' permalinks render non-index Markdown pages to "filename/index.html"
-  // Keep clean folder-style URLs.
-  if (ext === '.md') {
-    if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-    return `/${parsed.dir}/${parsed.name}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-  }
-
-  if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/');
-  return `/${parsed.dir}/${parsed.name}/`.replace(/\/+/g, '/');
+  if (parsed.name === 'index') return `/${dirPart}`.replace(/\/+/g, '/');
+  return `/${dirPart}${parsed.name}/`.replace(/\/+/g, '/');
 };
 
 const stripMarkdown = (value) => String(value || '')
   .replace(/```[\s\S]*?```/g, ' ')
   .replace(/`([^`]+)`/g, '$1')
-  .replace(/!\[[^\]]*\]\([^\)]*\)/g, ' ')
-  .replace(/\[([^\]]+)\]\([^\)]*\)/g, '$1')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
   .replace(/^#{1,6}\s+/gm, '')
-  .replace(/[>*_~\-]{1,3}/g, ' ')
+  .replace(/^\s{0,3}>\s?/gm, '')
+  .replace(/^\s{0,3}[-*+]\s+/gm, '')
+  .replace(/^\s{0,3}(?:---|\*\*\*|___)\s*$/gm, ' ')
+  .replace(/\s+[-–—]{1,3}\s+/g, ' ')
+  .replace(/[*_~]+/g, ' ')
   .replace(/<[^>]+>/g, ' ')
   .replace(/\s+/g, ' ')
   .trim();
@@ -108,9 +133,10 @@ const extractTags = (frontMatterData) => {
 const isDraftedOff = (frontMatterData) => String(frontMatterData.draft ?? '').trim().toLowerCase() === 'true';
 
 const isScheduledForFuture = (frontMatterData) => {
-  if (!frontMatterData.publish_date) return false;
+  const rawDate = frontMatterData.publish_date || frontMatterData.date;
+  if (!rawDate) return false;
 
-  const publishDate = new Date(frontMatterData.publish_date instanceof Date ? frontMatterData.publish_date : String(frontMatterData.publish_date));
+  const publishDate = new Date(rawDate instanceof Date ? rawDate : String(rawDate));
   if (Number.isNaN(publishDate.getTime())) return false;
 
   return publishDate.getTime() > Date.now();
@@ -121,19 +147,28 @@ const main = async () => {
 
   const processFile = async (file) => {
     const rel = path.relative(root, file).replace(/\\/g, '/');
+    const baseName = path.basename(rel).toLowerCase();
     const top = rel.split('/')[0];
-    if (!allowedTopLevel.has(top)) return null;
+
+    if (rel === '404.md' || rel === '404.html' || rel.startsWith('admin/')) return null;
+
+    const isMeaningfulPage = meaningfulPageFiles.has(rel);
+    if (!isMeaningfulPage) {
+      if (!allowedTopLevel.has(top)) return null;
+      if (baseName === 'index.md' || baseName === 'index.html') return null;
+    }
 
     const raw = await fs.readFile(file, 'utf8');
-    const { data: frontMatterData, body } = await extractFrontMatter(raw);
+    const { data: frontMatterData, body } = extractFrontMatter(raw);
     if (frontMatterData.search === false || String(frontMatterData.search).toLowerCase() === 'false') return null;
     if (isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
 
     const title = extractTitle(body, frontMatterData, rel);
-    const category = String(frontMatterData.category || categoryFromPath(rel)).trim();
+    const category = String(frontMatterData.category || (isMeaningfulPage ? 'pages' : categoryFromPath(rel))).trim();
     const tags = extractTags(frontMatterData);
-    const excerptSource = frontMatterData.description || frontMatterData.excerpt || body;
+    const excerptSource = frontMatterData.summary || frontMatterData.description || frontMatterData.excerpt || body;
     const excerpt = stripMarkdown(excerptSource).slice(0, 220).trim();
+    const date = toIsoDate(frontMatterData.publish_date || frontMatterData.date);
 
     return {
       id: rel,
@@ -141,7 +176,7 @@ const main = async () => {
       url: toUrl(rel, frontMatterData),
       category,
       tags,
-      date: toIsoString(frontMatterData.date),
+      date,
       excerpt,
     };
   };
@@ -150,8 +185,6 @@ const main = async () => {
   const records = results.filter(Boolean);
 
   records.sort((a, b) => a.title.localeCompare(b.title));
-  // ⚡ Bolt: removed pre-calculated tokens to reduce JSON payload size by ~50%.
-  // Tokens are now generated client-side in search-data-loader.js.
   await fs.writeFile(path.join(root, 'search-index.json'), `${JSON.stringify(records)}\n`);
   console.log(`Indexed ${records.length} search records.`);
 };

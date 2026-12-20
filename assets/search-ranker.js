@@ -48,13 +48,13 @@ const dateScore = (dateString) => {
 };
 
 export const rankSearchResults = (records, query) => {
+  if (!Array.isArray(records) || records.length === 0) return [];
+
   const normalizedQuery = normalizeText(query);
   const terms = tokenize(normalizedQuery);
 
   if (terms.length === 0) return [];
 
-  // ⚡ Bolt: Use a single for loop instead of map().filter() chains to prevent allocating
-  // objects for unranked records and avoid an entire array iteration, reducing GC overhead.
   const ranked = [];
 
   for (let i = 0; i < records.length; i++) {
@@ -74,7 +74,6 @@ export const rankSearchResults = (records, query) => {
     if (record.titleNormalized === normalizedQuery) score += 120;
     if (record.titleNormalized?.startsWith(normalizedQuery)) score += 90;
 
-    // ⚡ Bolt: Replace forEach with standard for loop to avoid closure allocations
     for (let j = 0; j < terms.length; j++) {
       const term = terms[j];
       let termMatched = false;
@@ -109,14 +108,22 @@ export const rankSearchResults = (records, query) => {
       if (termMatched) matchedTerms += 1;
     }
 
-    if (matchedTerms === terms.length) score += 30;
+    if (matchedTerms === 0) continue;
 
-    if (score > 0 && matchedTerms === terms.length) {
+    // Weight partial multi-term matches cleanly below exact all-term matches.
+    const matchRatio = matchedTerms / terms.length;
+    if (matchedTerms === terms.length) {
+      score += 30;
+    } else {
+      score = Math.round(score * (0.45 + 0.55 * matchRatio));
+    }
+
+    if (score > 0) {
       ranked.push({
         ...record,
         score,
         matchedTerms,
-        dateValue: dateScore(record.date),
+        dateValue: dateScore(record.publish_date || record.date),
       });
     }
   }

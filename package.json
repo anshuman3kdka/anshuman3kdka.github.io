@@ -15,5 +15,9 @@
   },
   "dependencies": {
     "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "liquidjs": "^10.27.2",
+    "marked": "^18.0.6"
   }
 }

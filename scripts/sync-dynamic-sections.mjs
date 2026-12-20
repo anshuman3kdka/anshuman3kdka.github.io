@@ -51,72 +51,85 @@ const toSentenceCase = (value) => String(value || '')
   .replace(/[-_]+/g, ' ')
   .replace(/\b\w/g, (char) => char.toUpperCase());
 
-const buildIndexPage = ({ label, slug, description }) => `---
-title: ${label}
-description: ${description || `Browse ${label} entries.`}
-section_key: ${slug}
-section_label: ${label}
-category_browse: true
+const escapeHtml = (value) => String(value || '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const buildIndexPage = ({ label, slug, description }) => {
+  const frontMatter = yaml.dump({
+    title: label,
+    description: description || `Browse ${label} entries.`,
+    section_key: slug,
+    section_label: label,
+    category_browse: true,
+  }, { lineWidth: 1000, noRefs: true }).trim();
+  const safeLabel = escapeHtml(label);
+
+  return `---
+${frontMatter}
 ---
 
-<section class="section category-browse" aria-label="${label} entries">
-  {% assign current_time = 'now' | date: '%s' %}
+<section class="bento-grid" aria-label="${safeLabel} entries">
+  {% assign current_time = 'now' | date: '%s' | plus: 0 %}
   {% capture section_path_prefix %}{{ page.section_key }}/{% endcapture %}
   {% assign section_items = site.pages
-    | where_exp: "page", "page.path contains section_path_prefix"
-    | where_exp: "page", "page.name != 'index.md'"
-    | where_exp: "page", "page.draft != true" %}
+    | where_exp: "item", "item.path contains section_path_prefix"
+    | where_exp: "item", "item.name != 'index.md'"
+    | where_exp: "item", "item.draft != true" %}
   {% assign featured_section_items = section_items | where: "featured", true | sort: "featured_rank" %}
-  {% assign regular_section_items = section_items | where_exp: "page", "page.featured != true" | sort: "title" %}
+  {% assign regular_section_items = section_items | where_exp: "item", "item.featured != true" | sort: "title" %}
   {% assign public_item_count = 0 %}
   {% for item in section_items %}
-    {% assign item_publish_time = item.publish_date | date: '%s' %}
+    {% assign item_publish_time = item.publish_date | date: '%s' | plus: 0 %}
     {% unless item.publish_date and item.publish_date != '' and item_publish_time > current_time %}
       {% assign public_item_count = public_item_count | plus: 1 %}
     {% endunless %}
   {% endfor %}
 
-  <div class="category-browse-summary tactile-deboss">
-    <p class="category-browse-summary__label">${label} shelf</p>
-    <p class="category-browse-summary__count">{{ public_item_count }} {% if public_item_count == 1 %}entry{% else %}entries{% endif %}</p>
+  <div class="bento-tile span-12">
+    <p class="stat-label">${safeLabel} shelf</p>
+    <p class="stat-value">{{ public_item_count }}</p>
   </div>
 
   {% if public_item_count > 0 %}
-  <div class="category-browse-list">
+  <div class="piece-list span-12">
     {% for item in featured_section_items %}
-    {% assign item_publish_time = item.publish_date | date: '%s' %}
+    {% assign item_publish_time = item.publish_date | date: '%s' | plus: 0 %}
     {% unless item.publish_date and item.publish_date != '' and item_publish_time > current_time %}
-    <article class="category-browse-item tactile-card">
-      <a class="category-browse-item__link" href="{{ item.url | relative_url | escape }}">
-        <span class="category-browse-item__meta">{% if item.eyebrow %}{{ item.eyebrow | escape }}{% else %}${label}{% endif %}</span>
-        <span class="category-browse-item__time tactile-deboss">Entry</span>
+    <article class="piece-row">
+      <a href="{{ item.url | relative_url | escape }}">
+        <span class="piece-badge">{% if item.eyebrow %}{{ item.eyebrow | escape }}{% else %}${safeLabel}{% endif %}</span>
         <h2>{{ item.title | escape }}</h2>
-        <p>{% if item.description %}{{ item.description | escape }}{% else %}{{ item.content | strip_html | normalize_whitespace | truncate: 150 }}{% endif %}</p>
+        <p>{% if item.summary %}{{ item.summary | escape }}{% elsif item.description %}{{ item.description | escape }}{% else %}{{ item.content | strip_html | normalize_whitespace | truncate: 150 }}{% endif %}</p>
       </a>
     </article>
     {% endunless %}
     {% endfor %}
     {% for item in regular_section_items %}
-    {% assign item_publish_time = item.publish_date | date: '%s' %}
+    {% assign item_publish_time = item.publish_date | date: '%s' | plus: 0 %}
     {% unless item.publish_date and item.publish_date != '' and item_publish_time > current_time %}
-    <article class="category-browse-item tactile-card">
-      <a class="category-browse-item__link" href="{{ item.url | relative_url | escape }}">
-        <span class="category-browse-item__meta">{% if item.eyebrow %}{{ item.eyebrow | escape }}{% else %}${label}{% endif %}</span>
-        <span class="category-browse-item__time tactile-deboss">Entry</span>
+    <article class="piece-row">
+      <a href="{{ item.url | relative_url | escape }}">
+        <span class="piece-badge">{% if item.eyebrow %}{{ item.eyebrow | escape }}{% else %}${safeLabel}{% endif %}</span>
         <h2>{{ item.title | escape }}</h2>
-        <p>{% if item.description %}{{ item.description | escape }}{% else %}{{ item.content | strip_html | normalize_whitespace | truncate: 150 }}{% endif %}</p>
+        <p>{% if item.summary %}{{ item.summary | escape }}{% elsif item.description %}{{ item.description | escape }}{% else %}{{ item.content | strip_html | normalize_whitespace | truncate: 150 }}{% endif %}</p>
       </a>
     </article>
     {% endunless %}
     {% endfor %}
   </div>
   {% else %}
-  <div class="category-browse-empty tactile-deboss">
-    <p>${label} entries will appear here as they are added.</p>
+  <div class="empty-state span-12">
+    <p>${safeLabel} entries will appear here as they are added.</p>
   </div>
   {% endif %}
 </section>
 `;
+};
 
 const uniqueSections = (sections) => {
   const seen = new Set();
@@ -125,6 +138,15 @@ const uniqueSections = (sections) => {
     seen.add(section.slug);
     return true;
   });
+};
+
+const fileExists = async (targetPath) => {
+  try {
+    await fs.access(targetPath);
+    return true;
+  } catch {
+    return false;
+  }
 };
 
 const main = async () => {
@@ -144,43 +166,53 @@ const main = async () => {
 
   for (const section of dynamicSections) {
     const sectionDir = path.join(root, section.slug);
+    const indexPath = path.join(sectionDir, 'index.md');
     await fs.mkdir(sectionDir, { recursive: true });
-    await fs.writeFile(path.join(sectionDir, 'index.md'), buildIndexPage(section));
+    // Do not clobber existing custom listing pages
+    if (!(await fileExists(indexPath))) {
+      await fs.writeFile(indexPath, buildIndexPage(section));
+    }
   }
 
-  const pagesRaw = await fs.readFile(pagesConfigPath, 'utf8');
-  const generatedEntries = [];
+  if (await fileExists(pagesConfigPath)) {
+    const pagesRaw = await fs.readFile(pagesConfigPath, 'utf8');
+    const generatedEntries = [];
 
-  for (const section of dynamicSections) {
-    generatedEntries.push({
-      name: `section_${section.slug}`,
-      label: section.label,
-      path: section.slug,
-      type: 'collection',
-      filename: '{primary}.md',
-      exclude: ['index.md'],
-      fields: proseFields,
-    });
+    for (const section of dynamicSections) {
+      generatedEntries.push({
+        name: `section_${section.slug}`,
+        label: section.label,
+        path: section.slug,
+        type: 'collection',
+        filename: '{primary}.md',
+        exclude: ['index.md'],
+        fields: proseFields,
+      });
 
-    generatedEntries.push({
-      name: `${section.slug}_page`,
-      label: `${section.label} Listing Page`,
-      path: `${section.slug}/index.md`,
-      type: 'file',
-      fields: pageFields,
-    });
+      generatedEntries.push({
+        name: `${section.slug}_page`,
+        label: `${section.label} Listing Page`,
+        path: `${section.slug}/index.md`,
+        type: 'file',
+        fields: pageFields,
+      });
+    }
+
+    const generatedYaml = generatedEntries.length
+      ? yaml.dump(generatedEntries, { lineWidth: 1000, noRefs: true })
+          .split('\n')
+          .map((line) => (line ? `  ${line}` : line))
+          .join('\n')
+      : '';
+    const generatedBlock = `${generatedMarkerStart}\n${generatedYaml}${generatedMarkerEnd}`;
+    const markerPattern = new RegExp(`${escapeRegex(generatedMarkerStart)}[\\s\\S]*?${escapeRegex(generatedMarkerEnd)}`);
+    const nextPages = pagesRaw.includes(generatedMarkerStart)
+      ? pagesRaw.replace(markerPattern, () => generatedBlock)
+      : pagesRaw.replace('content:\n', () => `content:\n${generatedBlock}\n`);
+
+    await fs.writeFile(pagesConfigPath, nextPages);
   }
 
-  const generatedYaml = generatedEntries.length
-    ? yaml.dump(generatedEntries, { lineWidth: 1000, noRefs: true }).split('\n').map((line) => (line ? `  ${line}` : line)).join('\n')
-    : '';
-  const generatedBlock = `${generatedMarkerStart}
-${generatedYaml}${generatedMarkerEnd}`;
-  const nextPages = pagesRaw.includes(generatedMarkerStart)
-    ? pagesRaw.replace(new RegExp(`${generatedMarkerStart}[\\s\\S]*?${generatedMarkerEnd}`), generatedBlock)
-    : pagesRaw.replace('content:\n', `content:\n${generatedBlock}\n`);
-
-  await fs.writeFile(pagesConfigPath, nextPages);
   console.log(`Synced ${dynamicSections.length} dynamic sections.`);
 };
 

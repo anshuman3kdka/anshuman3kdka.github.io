@@ -1,0 +1,171 @@
+{%- assign item = include.item -%}
+{%- assign card_style = include.style | default: 'row' -%}
+{%- assign item_cat = include.category | default: '' -%}
+{%- if item_cat == '' -%}
+  {%- if item.category and item.category != '' -%}
+    {%- assign item_cat = item.category | downcase -%}
+  {%- elsif item.path contains 'poetry/' -%}
+    {%- assign item_cat = 'poetry' -%}
+  {%- elsif item.path contains 'prose/' -%}
+    {%- assign item_cat = 'prose' -%}
+  {%- elsif item.path contains 'essays/' -%}
+    {%- assign item_cat = 'essays' -%}
+  {%- elsif item.path contains 'projects/' -%}
+    {%- assign item_cat = 'projects' -%}
+  {%- elsif item.path contains 'achievements/' -%}
+    {%- assign item_cat = 'achievements' -%}
+  {%- elsif item.path contains 'certificates/' -%}
+    {%- assign item_cat = 'certificates' -%}
+  {%- else -%}
+    {%- assign item_cat = 'archive' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign raw_date = item.publish_date | default: item.date -%}
+{%- assign display_date = '' -%}
+{%- if raw_date and raw_date != '' -%}
+  {%- assign display_date = raw_date | date: '%b %Y' -%}
+{%- endif -%}
+
+{%- assign item_words = item.content | strip_html | number_of_words -%}
+{%- assign read_minutes = item_words | divided_by: 200.0 | ceil -%}
+{%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
+
+{%- assign badge_label = item.eyebrow | default: item_cat | capitalize -%}
+{%- assign plain_summary = item.summary | default: item.description | default: '' | strip -%}
+{%- assign item_summary_is_html = false -%}
+{%- if plain_summary != '' -%}
+  {%- assign item_summary = plain_summary -%}
+{%- else -%}
+  {%- assign item_summary = item.content | strip_html | normalize_whitespace | truncate: 155 -%}
+  {%- assign item_summary_is_html = true -%}
+{%- endif -%}
+{%- assign item_url = item.url | relative_url -%}
+
+{%- if card_style == 'project' -%}
+<article class="bento-tile bento-tile--elevated project-card" data-filter-item data-category="{{ item_cat | escape }}">
+  <div class="tile-head">
+    <span class="piece-badge piece-badge--brass">{{ item.status | default: badge_label | escape }}</span>
+    {%- if display_date != '' -%}
+      <span class="piece-meta">{{ display_date | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h2 class="tile-title">
+    <a href="{{ item_url | escape }}">{{ item.title | escape }}</a>
+  </h2>
+
+  {%- if item_summary != '' -%}
+    <p class="tile-body">{% if item_summary_is_html %}{{ item_summary }}{% else %}{{ item_summary | escape }}{% endif %}</p>
+  {%- endif -%}
+
+  {%- if item.tech_stack -%}
+    {%- assign stack_items = item.tech_stack -%}
+    {%- unless stack_items.first -%}
+      {%- assign stack_items = item.tech_stack | split: ',' -%}
+    {%- endunless -%}
+    <ul class="tag-list" aria-label="Tech stack">
+      {%- for tech in stack_items -%}
+        {%- assign tech_label = tech | strip -%}
+        {%- if tech_label != '' -%}
+          <li class="tag-pill">{{ tech_label | escape }}</li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="tile-foot project-links">
+    <a class="btn btn--ghost btn--sm" href="{{ item_url | escape }}">
+      <span>Details</span>
+      {% include icons.html name='arrow-right' size=14 %}
+    </a>
+    {%- if item.live_url and item.live_url != '' -%}
+      <a class="btn btn--primary btn--sm" href="{{ item.live_url | escape }}" target="_blank" rel="noopener noreferrer">
+        <span>Live</span>
+        {% include icons.html name='arrow-up-right' size=14 %}
+      </a>
+    {%- endif -%}
+    {%- if item.repo_url and item.repo_url != '' -%}
+      <a class="btn btn--ghost btn--sm" href="{{ item.repo_url | escape }}" target="_blank" rel="noopener noreferrer">
+        <span>Code</span>
+        {% include icons.html name='arrow-up-right' size=14 %}
+      </a>
+    {%- endif -%}
+  </div>
+</article>
+
+{%- elsif card_style == 'milestone' -%}
+<article class="bento-tile bento-tile--elevated milestone-card" data-filter-item data-category="{{ item_cat | escape }}">
+  <div class="tile-head">
+    <span class="piece-badge piece-badge--sage">{{ badge_label | escape }}</span>
+    {%- assign milestone_year = item.year | default: '' -%}
+    {%- if milestone_year == '' and raw_date and raw_date != '' -%}
+      {%- assign milestone_year = raw_date | date: '%Y' -%}
+    {%- endif -%}
+    {%- if milestone_year != '' -%}
+      <span class="piece-meta">{{ milestone_year | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h2 class="tile-title">
+    <a href="{{ item_url | escape }}">{{ item.title | escape }}</a>
+  </h2>
+
+  {%- if item.event or item.institution or item.result -%}
+    <p class="milestone-meta">
+      {%- if item.result %}<strong class="milestone-result">{{ item.result | escape }}</strong>{% endif -%}
+      {%- if item.event %}{% if item.result %} · {% endif %}{{ item.event | escape }}{% endif -%}
+      {%- if item.institution %}{% if item.result or item.event %} · {% endif %}{{ item.institution | escape }}{% endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if item_summary != '' -%}
+    <p class="tile-body">{% if item_summary_is_html %}{{ item_summary }}{% else %}{{ item_summary | escape }}{% endif %}</p>
+  {%- endif -%}
+
+  <div class="tile-foot">
+    <a class="btn btn--ghost btn--sm" href="{{ item_url | escape }}">
+      <span>Read entry</span>
+      {% include icons.html name='arrow-right' size=14 %}
+    </a>
+  </div>
+</article>
+
+{%- elsif card_style == 'cert' -%}
+<article class="bento-tile bento-tile--elevated cert-card" data-filter-item data-category="{{ item_cat | escape }}">
+  <div class="tile-head">
+    <span class="piece-badge piece-badge--brass">{{ item.issuer | default: badge_label | escape }}</span>
+    {%- if item.certificate_list and item.certificate_list.size > 0 -%}
+      <span class="piece-meta">{{ item.certificate_list.size }} {% if item.certificate_list.size == 1 %}entry{% else %}entries{% endif %}</span>
+    {%- elsif display_date != '' -%}
+      <span class="piece-meta">{{ display_date | escape }}</span>
+    {%- endif -%}
+  </div>
+
+  <h2 class="tile-title">
+    <a href="{{ item_url | escape }}">{{ item.title | escape }}</a>
+  </h2>
+
+  {%- if item_summary != '' -%}
+    <p class="tile-body">{% if item_summary_is_html %}{{ item_summary }}{% else %}{{ item_summary | escape }}{% endif %}</p>
+  {%- endif -%}
+
+  <div class="tile-foot">
+    <a class="btn btn--ghost btn--sm" href="{{ item_url | escape }}">
+      <span>View credentials</span>
+      {% include icons.html name='arrow-right' size=14 %}
+    </a>
+  </div>
+</article>
+
+{%- else -%}
+<a class="piece-row" href="{{ item_url | escape }}" data-filter-item data-category="{{ item_cat | escape }}">
+  <div class="piece-row-main">
+    <h2 class="piece-row-title">{{ item.title | escape }}</h2>
+    {%- if item_summary != '' -%}
+      <p class="piece-row-summary">{% if item_summary_is_html %}{{ item_summary }}{% else %}{{ item_summary | escape }}{% endif %}</p>
+    {%- endif -%}
+  </div>
+  <span class="piece-meta">{{ badge_label | escape }}{% if item_words > 0 %} · {{ read_minutes }} min{% endif %}</span>
+</a>
+{%- endif -%}

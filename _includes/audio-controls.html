@@ -1,0 +1,67 @@
+<div
+  id="audio-panel"
+  class="audio-panel"
+  data-audio-panel
+  role="region"
+  aria-label="Ambient audio settings"
+  hidden>
+  <div class="audio-panel-head">
+    <span class="audio-panel-title">Ambient audio</span>
+    <button
+      type="button"
+      class="icon-btn"
+      data-audio-close
+      aria-label="Close audio settings">
+      {% include icons.html name='x' size=15 %}
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="audio-mute-btn"
+    data-audio-mute
+    aria-pressed="false">
+    {% include icons.html name='volume' size=16 %}
+    <span data-audio-mute-label>Sound On</span>
+  </button>
+
+  <div class="audio-palette-group" role="radiogroup" aria-label="Sound palette">
+    <button
+      type="button"
+      class="audio-palette-pill is-active"
+      role="radio"
+      aria-checked="true"
+      data-palette="piano">
+      Piano
+    </button>
+    <button
+      type="button"
+      class="audio-palette-pill"
+      role="radio"
+      aria-checked="false"
+      data-palette="water">
+      Water
+    </button>
+    <button
+      type="button"
+      class="audio-palette-pill"
+      role="radio"
+      aria-checked="false"
+      data-palette="nature">
+      Nature
+    </button>
+  </div>
+
+  <div class="audio-volume-row">
+    <label for="audio-volume-slider" class="audio-volume-label">Volume</label>
+    <input
+      id="audio-volume-slider"
+      type="range"
+      class="audio-volume"
+      data-audio-volume
+      min="0"
+      max="100"
+      value="45"
+      aria-label="Ambient audio volume">
+  </div>
+</div>

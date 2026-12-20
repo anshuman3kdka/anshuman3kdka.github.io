@@ -1,0 +1,39 @@
+# Controls every word and toggle on the Home page (/).
+# Add videos, photos, embeds, galleries, notes, or CTAs via extra_blocks below.
+hero:
+  manifesto: I write to understand, and build things just to see what the buttons do.
+  lead: "" # Leave blank to automatically use Site Tagline from _data/site.yml
+  primary_cta_label: Browse the archive
+  primary_cta_url: /creative/
+  secondary_cta_label: Search
+
+selected_writing:
+  enabled: true
+  title: Selected writing
+  lead: Latest published essays, prose, and poetry.
+  cta_label: All writing
+  cta_url: /creative/
+  max_items: 5
+
+quote_stage:
+  enabled: true
+  prev_label: Prev
+  next_label: Next
+
+rooms_section:
+  enabled: true
+  title: Index of rooms
+  lead: Everything across the site, shelved cleanly.
+
+roulette:
+  enabled: true
+  title: Let the archive choose.
+  lead: Draw a single published poem, story, or essay right here without leaving the page.
+  button_label: Roll the Dice
+  button_again_label: Roll again
+  ready_status: Ready to draw from the archive.
+  open_label: Open piece
+
+# Elastic placeholder blocks rendered below the Index of Rooms / Roulette.
+# Drop in videos, images, YouTube/Vimeo embeds, galleries, quotes, notes, or CTAs anytime!
+extra_blocks: []

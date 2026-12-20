@@ -1,0 +1,170 @@
+{%- assign site_title = site.data.site.site_title | default: 'Anshuman3kdka' -%}
+{%- assign site_description = site.data.site.site_description | default: site.data.site.site_tagline | default: 'Essays, fiction, poetry, and creative technology by Anshuman3kdka.' -%}
+{%- assign page_draft_state = page.draft | append: '' | downcase -%}
+{%- assign is_draft = false -%}
+{%- if page.draft == true or page_draft_state == 'true' -%}
+  {%- assign is_draft = true -%}
+{%- endif -%}
+
+{%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+{%- assign is_future = false -%}
+{%- assign raw_pub_date = page.publish_date | default: page.date -%}
+{%- if raw_pub_date and raw_pub_date != '' -%}
+  {%- assign pub_ts = raw_pub_date | date: '%s' | plus: 0 -%}
+  {%- if pub_ts > now_ts -%}
+    {%- assign is_future = true -%}
+  {%- endif -%}
+{%- endif -%}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var fallback = {{ site.data.theme.default_theme | default: 'nocturne' | jsonify }};
+      var theme = (saved === 'vellum' || saved === 'nocturne') ? saved : (fallback === 'vellum' ? 'vellum' : 'nocturne');
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'nocturne';
+    }
+  })();
+</script>
+
+{%- if is_draft -%}
+<title>Draft · {{ site_title | escape }}</title>
+<meta name="robots" content="noindex, nofollow">
+{%- else -%}
+  {%- assign meta_title = page.seo_title | default: page.title | default: site_title -%}
+  {%- assign meta_description = page.description | default: page.summary | default: site_description | strip_html | normalize_whitespace | truncate: 180 -%}
+
+  {%- assign site_base = site.url | default: '' | strip -%}
+  {%- if site_base != '' -%}
+    {%- assign base_last = site_base | slice: -1, 1 -%}
+    {%- if base_last == '/' -%}
+      {%- assign base_len = site_base | size | minus: 1 -%}
+      {%- assign site_base = site_base | slice: 0, base_len -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign raw_canonical = page.canonical_url | default: '' | strip -%}
+  {%- if raw_canonical != '' -%}
+    {%- if raw_canonical contains '://' -%}
+      {%- assign canonical_url = raw_canonical -%}
+    {%- else -%}
+      {%- assign c_first = raw_canonical | slice: 0, 1 -%}
+      {%- if c_first != '/' -%}
+        {%- assign raw_canonical = '/' | append: raw_canonical -%}
+      {%- endif -%}
+      {%- if site_base != '' -%}
+        {%- assign canonical_url = site_base | append: raw_canonical -%}
+      {%- else -%}
+        {%- assign canonical_url = raw_canonical | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign page_path_url = page.url | default: '/' -%}
+    {%- assign p_first = page_path_url | slice: 0, 1 -%}
+    {%- if p_first != '/' -%}
+      {%- assign page_path_url = '/' | append: page_path_url -%}
+    {%- endif -%}
+    {%- if site_base != '' -%}
+      {%- assign canonical_url = site_base | append: page_path_url -%}
+    {%- else -%}
+      {%- assign canonical_url = page_path_url | relative_url -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign social_image = page.og_image | default: page.social_image | default: page.featured_image | default: page.image | default: site.data.site.social_image | default: site.data.site.featured_image -%}
+  {%- assign social_image_url = '' -%}
+  {%- if social_image and social_image != '' -%}
+    {%- assign social_image_str = social_image | strip -%}
+    {%- if social_image_str contains '://' -%}
+      {%- assign social_image_url = social_image_str -%}
+    {%- else -%}
+      {%- assign si_first = social_image_str | slice: 0, 1 -%}
+      {%- if si_first != '/' -%}
+        {%- assign social_image_str = '/' | append: social_image_str -%}
+      {%- endif -%}
+      {%- if site_base != '' -%}
+        {%- assign social_image_url = site_base | append: social_image_str -%}
+      {%- else -%}
+        {%- assign social_image_url = social_image_str | relative_url -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign page_noindex = page.noindex | append: '' | downcase -%}
+  {%- assign robots_content = page.robots | default: 'index, follow' -%}
+  {%- if page_noindex == 'true' or is_future -%}
+    {%- assign robots_content = 'noindex, nofollow' -%}
+  {%- endif -%}
+
+  {%- if meta_title == site_title -%}
+<title>{{ site_title | escape }}</title>
+  {%- else -%}
+<title>{{ meta_title | escape }} · {{ site_title | escape }}</title>
+  {%- endif -%}
+<meta name="description" content="{{ meta_description | escape }}">
+<meta name="robots" content="{{ robots_content | escape }}">
+<link rel="canonical" href="{{ canonical_url | escape }}">
+<meta property="og:site_name" content="{{ site_title | escape }}">
+<meta property="og:title" content="{{ meta_title | escape }}">
+<meta property="og:description" content="{{ meta_description | escape }}">
+<meta property="og:type" content="{{ page.og_type | default: 'website' | escape }}">
+<meta property="og:url" content="{{ canonical_url | escape }}">
+  {%- if social_image_url != '' -%}
+<meta property="og:image" content="{{ social_image_url | escape }}">
+  {%- endif -%}
+<meta name="twitter:card" content="{{ page.twitter_card | default: 'summary_large_image' | escape }}">
+<meta name="twitter:title" content="{{ meta_title | escape }}">
+<meta name="twitter:description" content="{{ meta_description | escape }}">
+  {%- if social_image_url != '' -%}
+<meta name="twitter:image" content="{{ social_image_url | escape }}">
+  {%- endif -%}
+{%- endif -%}
+
+<meta name="theme-color" content="#1D0814">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png?v=20260401' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon-32x32.png?v=20260401' | relative_url }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/favicon-16x16.png?v=20260401' | relative_url }}">
+<link rel="shortcut icon" href="{{ '/favicon.ico?v=20260401' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest?v=20260401' | relative_url }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+{%- assign theme_cfg = site.data.theme -%}
+{%- if theme_cfg -%}
+<style id="cms-theme-overrides">
+  :root,
+  html[data-theme="nocturne"] {
+    {%- if theme_cfg.themes.nocturne.background_color %}--bg: {{ theme_cfg.themes.nocturne.background_color }};{% endif -%}
+    {%- if theme_cfg.themes.nocturne.surface_color %}--surface-lowest: {{ theme_cfg.themes.nocturne.surface_color }};{% endif -%}
+    {%- if theme_cfg.themes.nocturne.ink_color %}--ink: {{ theme_cfg.themes.nocturne.ink_color }};{% endif -%}
+    {%- if theme_cfg.themes.nocturne.muted_color %}--ink-muted: {{ theme_cfg.themes.nocturne.muted_color }};{% endif -%}
+    {%- if theme_cfg.themes.nocturne.accent_color %}--brass: {{ theme_cfg.themes.nocturne.accent_color }};{% endif -%}
+    {%- if theme_cfg.base_font_size %}--base-font-size: {{ theme_cfg.base_font_size }};{% endif -%}
+    {%- if theme_cfg.content_max_width %}--container-max: {{ theme_cfg.content_max_width }};{% endif -%}
+  }
+  html[data-theme="vellum"] {
+    {%- if theme_cfg.themes.vellum.background_color %}--bg: {{ theme_cfg.themes.vellum.background_color }};{% endif -%}
+    {%- if theme_cfg.themes.vellum.surface_color %}--surface-lowest: {{ theme_cfg.themes.vellum.surface_color }};{% endif -%}
+    {%- if theme_cfg.themes.vellum.ink_color %}--ink: {{ theme_cfg.themes.vellum.ink_color }};{% endif -%}
+    {%- if theme_cfg.themes.vellum.muted_color %}--ink-muted: {{ theme_cfg.themes.vellum.muted_color }};{% endif -%}
+    {%- if theme_cfg.themes.vellum.accent_color %}--brass: {{ theme_cfg.themes.vellum.accent_color }};{% endif -%}
+  }
+  {%- if theme_cfg.base_font_size %}html { font-size: {{ theme_cfg.base_font_size }}; }{% endif -%}
+</style>
+{%- endif -%}
+
+{%- assign analytics = site.data.site.analytics -%}
+{%- if analytics and analytics.enabled and is_draft == false -%}
+  {%- if analytics.provider == 'umami' and analytics.umami_website_id and analytics.script_src -%}
+<script defer data-website-id="{{ analytics.umami_website_id | escape }}" src="{{ analytics.script_src | escape }}"></script>
+  {%- elsif analytics.provider == 'plausible' and analytics.domain and analytics.script_src -%}
+<script defer data-domain="{{ analytics.domain | escape }}" src="{{ analytics.script_src | escape }}"></script>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,56 @@
+{%- assign site_title = site.data.site.site_title | default: 'Anshuman3kdka' -%}
+{%- assign raw_brand_url = site.data.site.brand_url | default: '/' | strip -%}
+{%- assign brand_is_external = false -%}
+{%- if raw_brand_url contains '://' -%}
+  {%- assign brand_is_external = true -%}
+{%- endif -%}
+{%- if brand_is_external -%}
+  {%- assign brand_href = raw_brand_url -%}
+{%- else -%}
+  {%- assign brand_first = raw_brand_url | slice: 0, 1 -%}
+  {%- if brand_first == '#' or brand_first == '?' -%}
+    {%- assign brand_href = raw_brand_url -%}
+  {%- else -%}
+    {%- assign brand_href = raw_brand_url | relative_url -%}
+  {%- endif -%}
+{%- endif -%}
+
+<header class="site-header">
+  <a class="brand-link" href="{{ brand_href | escape }}" aria-label="{{ site_title | escape }} home">
+    <span class="brand-name">{{ site_title | escape }}</span>
+  </a>
+
+  <div class="header-actions">
+    <button
+      type="button"
+      class="search-trigger"
+      data-open-palette
+      aria-haspopup="dialog"
+      aria-controls="command-palette"
+      aria-label="Search archive (Command K)">
+      {% include icons.html name='search' size=15 %}
+      <kbd class="palette-kbd" aria-hidden="true">⌘K</kbd>
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      data-theme-toggle
+      aria-pressed="false"
+      aria-label="Switch to Daylight Vellum"
+      title="Switch to Daylight Vellum">
+      {% include icons.html name='sun' size=16 %}
+    </button>
+
+    <button
+      type="button"
+      class="icon-btn"
+      data-audio-toggle
+      aria-expanded="false"
+      aria-controls="audio-panel"
+      aria-label="Ambient audio settings"
+      title="Ambient audio">
+      {% include icons.html name='volume' size=16 %}
+    </button>
+  </div>
+</header>

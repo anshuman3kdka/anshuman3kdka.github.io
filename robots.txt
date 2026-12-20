@@ -1,9 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /sitemap.xml
-Disallow: /sitemap-pages.xml
-Disallow: /sitemap-collections.xml
-Disallow: /sitemap-assets.xml
+Disallow: /admin/
+Disallow: /search/
 Disallow: /search-index.json
 Disallow: /random-read.json
 

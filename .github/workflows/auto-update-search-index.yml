@@ -1,26 +1,19 @@
 name: Auto-update generated content
 
 on:
-  push:
-    paths:
-      - '**/*.md'
-      - '**/*.html'
-      - '_data/site.yml'
-      - '.pages.yml'
-      - 'scripts/generate-random-read-index.mjs'
-      - 'scripts/generate-search-index.mjs'
-      - 'scripts/sync-dynamic-sections.mjs'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/auto-update-search-index.yml'
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch to update (defaults to main)"
+        required: false
+        default: "main"
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   update-index:
-    if: github.actor != 'github-actions[bot]'
+    if: github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -29,6 +22,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Setup Node
@@ -47,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .pages.yml random-read.json search-index.json _data/site.yml */index.md
+          git add random-read.json search-index.json _data/site.yml
           if git diff --cached --quiet; then
             echo "No generated index changes to commit."
             exit 0

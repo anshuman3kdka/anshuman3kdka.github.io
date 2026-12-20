@@ -1,0 +1,51 @@
+# Every word, image, desk note, and elastic block on /about/.
+portrait_image: /assets/uploads/img-20260218-133159763-1-1.webp
+portrait_alt: Portrait of Anshuman Pandey
+portrait_caption: Anshuman Pandey
+hero_title: Student writer, archive-builder, and occasional vibe-coder.
+bio: |-
+  Words come out of me now and then. Not always planned — some stretch into essays that pull apart why mainstream stories collapse under their own weight. Others take shape as poems, handed to individuals who might never earn such attention.
+
+  I’m Anshuman Pandey — a B.Com (Hons) student at Sri Venkateswara College, University of Delhi — writing regularly and always circling back to questions about storytelling: its mechanics, its failures, and the strange balance between irony and honesty.
+
+  Writing has taken me through student protests, made-up futures where everyone suffers, love treated like a business deal, and deities crafted simply so someone else gets blamed when life goes wrong.
+
+actions:
+  - label: Open Resume
+    url: /resume/
+    style: primary
+  - label: Send a note
+    url: /contact/
+    style: ghost
+  - label: Reading List
+    url: /reading/
+    style: ghost
+
+desk_section:
+  enabled: true
+  title: Currently on the desk
+  lead: Pinned notes on what I am writing, learning, and open to collaborating on.
+  items:
+    - title: Portfolio archive
+      description: A growing home for poems, prose, essays, projects, and experiments that would otherwise be scattered everywhere.
+      tag: Writing
+      url: ""
+    - title: B.Com (Hons) student
+      description: Studying at Sri Venkateswara College (DU) while building writing, research, web, and communication skills in public.
+      tag: Learning
+      url: ""
+    - title: Open to collaborations
+      description: Available for writing, editing, blogging, ghostwriting, and projects where words need structure and personality.
+      tag: Work
+      url: /contact/
+    - title: Achievements & competitions
+      description: Notes from inter-college writing events across Delhi University.
+      tag: Milestones
+      url: /achievements/
+    - title: Certificates & coursework
+      description: Completed programs and study notes recorded in one shelf.
+      tag: Records
+      url: /certificates/
+
+# Elastic placeholder blocks (videos, galleries, quotes, notes, embeds, CTAs).
+extra_blocks: []

@@ -1,0 +1,393 @@
+---
+layout: default
+---
+{%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+{%- assign page_draft_state = page.draft | append: '' | downcase -%}
+{%- assign is_draft = false -%}
+{%- if page.draft == true or page_draft_state == 'true' -%}
+  {%- assign is_draft = true -%}
+{%- endif -%}
+
+{%- assign raw_pub_date = page.publish_date | default: page.date -%}
+{%- assign is_future = false -%}
+{%- if raw_pub_date and raw_pub_date != '' -%}
+  {%- assign pub_ts = raw_pub_date | date: '%s' | plus: 0 -%}
+  {%- if pub_ts > now_ts -%}{%- assign is_future = true -%}{%- endif -%}
+{%- endif -%}
+
+{%- assign section_slug = '' -%}
+{%- assign section_label = 'Archive' -%}
+{%- if page.path contains 'poetry/' -%}
+  {%- assign section_slug = 'poetry' -%}
+  {%- assign section_label = 'Poetry' -%}
+{%- elsif page.path contains 'prose/' -%}
+  {%- assign section_slug = 'prose' -%}
+  {%- assign section_label = 'Prose' -%}
+{%- elsif page.path contains 'essays/' -%}
+  {%- assign section_slug = 'essays' -%}
+  {%- assign section_label = 'Essays' -%}
+{%- elsif page.path contains 'projects/' -%}
+  {%- assign section_slug = 'projects' -%}
+  {%- assign section_label = 'Projects' -%}
+{%- elsif page.path contains 'achievements/' -%}
+  {%- assign section_slug = 'achievements' -%}
+  {%- assign section_label = 'Achievements' -%}
+{%- elsif page.path contains 'certificates/' -%}
+  {%- assign section_slug = 'certificates' -%}
+  {%- assign section_label = 'Certificates' -%}
+{%- elsif page.path contains 'visuals/' -%}
+  {%- assign section_slug = 'visuals' -%}
+  {%- assign section_label = 'Visuals' -%}
+{%- elsif page.path contains 'custom/' -%}
+  {%- assign section_slug = '' -%}
+  {%- assign section_label = page.eyebrow | default: 'Page' -%}
+{%- endif -%}
+
+{%- assign is_poetry = false -%}
+{%- if page.category == 'poetry' or section_slug == 'poetry' or page.url contains '/poetry/' -%}
+  {%- assign is_poetry = true -%}
+{%- endif -%}
+
+<div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+<div class="container">
+<div class="reading-room">
+  {%- if is_draft or is_future -%}
+    <section class="bento-section">
+      <div class="empty-state bento-tile bento-tile--elevated">
+        <h1 class="tile-title">This piece is tucked away.</h1>
+        <p class="tile-body">It is currently marked as a draft or scheduled for a future date, so it is not listed on the public archive.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary btn--sm" href="{{ '/' | relative_url }}">Return Home</a>
+        </div>
+      </div>
+    </section>
+  {%- else -%}
+    {%- assign piece_words = content | strip_html | number_of_words -%}
+    {%- assign read_minutes = piece_words | divided_by: 200.0 | ceil -%}
+    {%- if read_minutes < 1 -%}{%- assign read_minutes = 1 -%}{%- endif -%}
+    {%- assign cover_image = page.featured_image | default: page.image | default: '' -%}
+    {%- assign display_date = '' -%}
+    {%- if raw_pub_date and raw_pub_date != '' -%}
+      {%- assign display_date = raw_pub_date | date: '%b %-d, %Y' -%}
+    {%- endif -%}
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      <span aria-hidden="true">/</span>
+      {%- if section_slug != '' -%}
+        {%- assign section_href = '/' | append: section_slug | append: '/' -%}
+        <a href="{{ section_href | relative_url }}">{{ section_label | escape }}</a>
+      {%- else -%}
+        <span>{{ section_label | escape }}</span>
+      {%- endif -%}
+    </nav>
+
+    <article>
+      <header class="reading-header">
+        <div class="reading-meta">
+          <span>{{ page.eyebrow | default: page.category | default: section_label | escape }}</span>
+          {%- if display_date != '' -%}
+            <span aria-hidden="true">·</span>
+            <span>{{ display_date | escape }}</span>
+          {%- endif -%}
+          {%- if piece_words > 0 -%}
+            <span aria-hidden="true">·</span>
+            <span>{{ read_minutes }} min read · {{ piece_words }} words</span>
+          {%- endif -%}
+          <button type="button" class="btn btn--ghost btn--sm" data-copy-link>
+            {% include icons.html name='copy' size=14 %}
+            <span>Copy link</span>
+          </button>
+        </div>
+
+        <h1 class="reading-title">{{ page.title | escape }}</h1>
+
+        {%- assign subtitle = page.description | default: page.summary -%}
+        {%- if subtitle and subtitle != '' -%}
+          <p class="reading-subtitle">{{ subtitle | escape }}</p>
+        {%- endif -%}
+
+        {%- if cover_image != '' -%}
+          <figure class="reading-cover">
+            <img src="{{ cover_image | relative_url | escape }}" alt="{{ page.title | escape }}" loading="eager" decoding="async">
+          </figure>
+        {%- endif -%}
+      </header>
+
+      {%- assign has_project_meta = false -%}
+      {%- if page.repo_url and page.repo_url != '' -%}{%- assign has_project_meta = true -%}{%- endif -%}
+      {%- if page.live_url and page.live_url != '' -%}{%- assign has_project_meta = true -%}{%- endif -%}
+      {%- if page.status and page.status != '' -%}{%- assign has_project_meta = true -%}{%- endif -%}
+      {%- if page.tech_stack and page.tech_stack.size > 0 -%}{%- assign has_project_meta = true -%}{%- endif -%}
+      {%- assign has_achievement_meta = false -%}
+      {%- if page.event and page.event != '' -%}{%- assign has_achievement_meta = true -%}{%- endif -%}
+      {%- if page.institution and page.institution != '' -%}{%- assign has_achievement_meta = true -%}{%- endif -%}
+      {%- if page.result and page.result != '' -%}{%- assign has_achievement_meta = true -%}{%- endif -%}
+      {%- if page.year and page.year != '' -%}{%- assign has_achievement_meta = true -%}{%- endif -%}
+      {%- assign has_cert_meta = false -%}
+      {%- if page.issuer and page.issuer != '' -%}{%- assign has_cert_meta = true -%}{%- endif -%}
+
+      {%- if has_project_meta or has_achievement_meta or has_cert_meta -%}
+        <aside class="piece-meta-panel" aria-label="Entry details">
+          {%- if has_project_meta -%}
+            {%- if page.status and page.status != '' -%}
+              <div>
+                <p class="stat-label">Status</p>
+                <span class="piece-badge piece-badge--sage">{{ page.status | escape }}</span>
+              </div>
+            {%- endif -%}
+            {%- if page.tech_stack and page.tech_stack.size > 0 -%}
+              {%- assign stack_items = page.tech_stack -%}
+              {%- unless stack_items.first -%}
+                {%- assign stack_items = page.tech_stack | split: ',' -%}
+              {%- endunless -%}
+              <div>
+                <p class="stat-label">Stack</p>
+                <ul class="tag-list">
+                  {%- for tech in stack_items -%}
+                    {%- assign tech_label = tech | strip -%}
+                    {%- if tech_label != '' -%}
+                      <li class="tag-pill">{{ tech_label | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if page.live_url or page.repo_url -%}
+              <div class="project-links">
+                {%- if page.live_url and page.live_url != '' -%}
+                  <a class="btn btn--primary btn--sm" href="{{ page.live_url | escape }}" target="_blank" rel="noopener noreferrer">
+                    <span>Visit live site</span>
+                    {% include icons.html name='arrow-up-right' size=14 %}
+                  </a>
+                {%- endif -%}
+                {%- if page.repo_url and page.repo_url != '' -%}
+                  <a class="btn btn--ghost btn--sm" href="{{ page.repo_url | escape }}" target="_blank" rel="noopener noreferrer">
+                    <span>Source repository</span>
+                    {% include icons.html name='arrow-up-right' size=14 %}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if has_achievement_meta -%}
+            {%- if page.result and page.result != '' -%}
+              <div>
+                <p class="stat-label">Result</p>
+                <p class="milestone-result">{{ page.result | escape }}</p>
+              </div>
+            {%- endif -%}
+            {%- if page.event and page.event != '' -%}
+              <div>
+                <p class="stat-label">Event</p>
+                <p>{{ page.event | escape }}</p>
+              </div>
+            {%- endif -%}
+            {%- if page.institution and page.institution != '' -%}
+              <div>
+                <p class="stat-label">Institution</p>
+                <p>{{ page.institution | escape }}</p>
+              </div>
+            {%- endif -%}
+            {%- if page.year and page.year != '' -%}
+              <div>
+                <p class="stat-label">Year</p>
+                <p>{{ page.year | escape }}</p>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+
+          {%- if has_cert_meta -%}
+            <div>
+              <p class="stat-label">Issuer</p>
+              <p>{{ page.issuer | escape }}</p>
+            </div>
+          {%- endif -%}
+        </aside>
+      {%- endif -%}
+
+      {%- if page.video_url and page.video_url != '' -%}
+        {%- assign v_raw = page.video_url | strip -%}
+        {%- assign v_is_embed = false -%}
+        {%- assign v_embed_src = v_raw -%}
+        {%- if v_raw contains 'youtube.com/watch?v=' -%}
+          {%- assign v_is_embed = true -%}
+          {%- assign yt_id = v_raw | split: 'v=' | last | split: '&' | first -%}
+          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+        {%- elsif v_raw contains 'youtu.be/' -%}
+          {%- assign v_is_embed = true -%}
+          {%- assign yt_id = v_raw | split: 'youtu.be/' | last | split: '?' | first | split: '/' | first -%}
+          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+        {%- elsif v_raw contains 'vimeo.com/' -%}
+          {%- assign v_is_embed = true -%}
+          {%- assign vm_id = v_raw | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
+          {%- assign v_embed_src = 'https://player.vimeo.com/video/' | append: vm_id -%}
+        {%- endif -%}
+        <figure class="cms-block cms-block--video is-wide">
+          {%- if v_is_embed -%}
+            <div class="cms-embed-frame ratio-16x9">
+              <iframe src="{{ v_embed_src | escape }}" title="{{ page.title | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          {%- else -%}
+            {%- assign v_ext = false -%}
+            {%- if v_raw contains '://' -%}{%- assign v_ext = true -%}{%- endif -%}
+            <div class="cms-video-frame">
+              <video src="{% if v_ext %}{{ v_raw | escape }}{% else %}{{ v_raw | relative_url | escape }}{% endif %}" controls preload="metadata"></video>
+            </div>
+          {%- endif -%}
+        </figure>
+      {%- endif -%}
+
+      <div class="reading-body{% if is_poetry %} is-poetry{% endif %}">
+        {{ content }}
+      </div>
+
+      {% include blocks.html items=page.blocks %}
+
+      {%- if page.certificate_list and page.certificate_list.size > 0 -%}
+        <section class="cert-list" aria-label="Certificates">
+          {%- for cert in page.certificate_list -%}
+            <article class="cert-item">
+              {%- if cert.title or cert.issuer or cert.date -%}
+                <div class="cert-item-head">
+                  {%- if cert.title and cert.title != '' -%}
+                    <h2 class="cert-item-title">{{ cert.title | escape }}</h2>
+                  {%- endif -%}
+                  {%- if cert.issuer or cert.date -%}
+                    <p class="cert-item-meta">
+                      {%- if cert.issuer %}{{ cert.issuer | escape }}{% endif -%}
+                      {%- if cert.date %}{% if cert.issuer %} · {% endif %}{{ cert.date | escape }}{% endif -%}
+                    </p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              {%- if cert.details and cert.details != '' -%}
+                <div class="cert-item-details">
+                  {{ cert.details | markdownify }}
+                </div>
+              {%- endif -%}
+
+              {%- if cert.image and cert.image != '' -%}
+                <figure class="reading-cover">
+                  <img src="{{ cert.image | relative_url | escape }}" alt="{{ cert.title | default: 'Certificate image' | escape }}" loading="lazy" decoding="async">
+                </figure>
+              {%- endif -%}
+
+              {%- assign cert_link = cert.credentials | default: cert.url | default: '' -%}
+              {%- if cert_link != '' -%}
+                <div class="cert-item-actions">
+                  <a class="btn btn--ghost btn--sm" href="{{ cert_link | escape }}" target="_blank" rel="noopener noreferrer">
+                    <span>View credentials</span>
+                    {% include icons.html name='arrow-up-right' size=14 %}
+                  </a>
+                </div>
+              {%- endif -%}
+            </article>
+          {%- endfor -%}
+        </section>
+      {%- endif -%}
+
+      <div class="piece-actions">
+        <button
+          type="button"
+          class="btn btn--primary btn--sm"
+          data-random-read
+          aria-describedby="random-read-status-global">
+          {% include icons.html name='dice' size=15 %}
+          <span>Roll the Dice</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" data-copy-link>
+          {% include icons.html name='copy' size=14 %}
+          <span>Copy link</span>
+        </button>
+        {%- if section_slug != '' -%}
+          {%- assign section_href = '/' | append: section_slug | append: '/' -%}
+          <a class="btn btn--ghost btn--sm" href="{{ section_href | relative_url }}">
+            {% include icons.html name='arrow-left' size=14 %}
+            <span>All {{ section_label | escape }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </article>
+
+    {%- if section_slug != '' -%}
+      {%- assign sec_prefix = section_slug | append: '/' -%}
+      {%- assign sibling_keys = '' | split: '' -%}
+      {%- assign siblings = '' | split: '' -%}
+      {%- for p in site.pages -%}
+        {%- if p.name == 'index.md' -%}{%- continue -%}{%- endif -%}
+        {%- assign p_head = p.path | slice: 0, sec_prefix.size | downcase -%}
+        {%- if p_head != sec_prefix -%}{%- continue -%}{%- endif -%}
+        {%- assign p_draft = p.draft | append: '' | downcase -%}
+        {%- if p.draft == true or p_draft == 'true' -%}{%- continue -%}{%- endif -%}
+        {%- assign p_raw_date = p.publish_date | default: p.date -%}
+        {%- assign p_ts = 0 -%}
+        {%- if p_raw_date and p_raw_date != '' -%}
+          {%- assign p_ts = p_raw_date | date: '%s' | plus: 0 -%}
+          {%- if p_ts > now_ts -%}{%- continue -%}{%- endif -%}
+        {%- endif -%}
+        {%- assign siblings = siblings | push: p -%}
+        {%- assign ts_padded = p_ts | prepend: '0000000000' | slice: -10, 10 -%}
+        {%- assign s_key = ts_padded | append: '|' | append: p.title | downcase | append: '|' | append: p.url -%}
+        {%- assign sibling_keys = sibling_keys | push: s_key -%}
+      {%- endfor -%}
+
+      {%- assign sibling_keys = sibling_keys | sort | reverse -%}
+      {%- assign current_idx = -1 -%}
+      {%- for s_key in sibling_keys -%}
+        {%- assign s_parts = s_key | split: '|' -%}
+        {%- assign s_url = s_parts | last -%}
+        {%- if s_url == page.url -%}
+          {%- assign current_idx = forloop.index0 -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign prev_item = nil -%}
+      {%- assign next_item = nil -%}
+      {%- if current_idx >= 0 and sibling_keys.size > 1 -%}
+        {%- if current_idx > 0 -%}
+          {%- assign prev_idx = current_idx | minus: 1 -%}
+          {%- assign prev_url = sibling_keys[prev_idx] | split: '|' | last -%}
+          {%- assign prev_item = siblings | where: 'url', prev_url | first -%}
+        {%- endif -%}
+        {%- assign next_idx = current_idx | plus: 1 -%}
+        {%- if next_idx < sibling_keys.size -%}
+          {%- assign next_url = sibling_keys[next_idx] | split: '|' | last -%}
+          {%- assign next_item = siblings | where: 'url', next_url | first -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if prev_item or next_item -%}
+        <nav class="piece-nav" aria-label="Adjacent {{ section_label | escape }} entries">
+          {%- if prev_item -%}
+            <a class="piece-nav-link is-prev" href="{{ prev_item.url | relative_url | escape }}">
+              <span class="piece-nav-label">
+                {% include icons.html name='arrow-left' size=14 %}
+                <span>Previous</span>
+              </span>
+              <span class="piece-nav-title">{{ prev_item.title | escape }}</span>
+            </a>
+          {%- else -%}
+            <span></span>
+          {%- endif -%}
+          {%- if next_item -%}
+            <a class="piece-nav-link is-next" href="{{ next_item.url | relative_url | escape }}">
+              <span class="piece-nav-label">
+                <span>Next</span>
+                {% include icons.html name='arrow-right' size=14 %}
+              </span>
+              <span class="piece-nav-title">{{ next_item.title | escape }}</span>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</div>
+</div>

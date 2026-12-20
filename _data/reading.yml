@@ -1,0 +1,52 @@
+# Reading List & Influences — wrapped in `items:` so Sveltia CMS can add/edit/reorder cleanly.
+page_title: Reading List & Influences
+page_lead: A starter shelf of books on structure, voice, and craft. Swap titles, add notes, or update status anytime from Sveltia CMS.
+recommend_cta_label: Recommend a book
+empty_message: The shelf is empty right now. Add entries in Reading List via Sveltia CMS.
+
+items:
+  - title: Invisible Cities
+    author: Italo Calvino
+    category: Fiction
+    status: Read
+    note: A masterclass in framing short fragments so every image carries structural weight.
+    url: ""
+    cover_image: ""
+  - title: Bird by Bird
+    author: Anne Lamott
+    category: Non-Fiction
+    status: Read
+    note: Blunt, funny advice on surviving the messy first draft without pretending it is magic.
+    url: ""
+    cover_image: ""
+  - title: The Left Hand of Darkness
+    author: Ursula K. Le Guin
+    category: Fiction
+    status: Reading
+    note: Worldbuilding that uses restraint and anthropology instead of loud spectacle.
+    url: ""
+    cover_image: ""
+  - title: Ways of Seeing
+    author: John Berger
+    category: Non-Fiction
+    status: Read
+    note: Short, sharp essays that permanently change how you look at images and framing.
+    url: ""
+    cover_image: ""
+  - title: On Writing Well
+    author: William Zinsser
+    category: Non-Fiction
+    status: Queue
+    note: Stripping clutter out of sentences until only the load-bearing words remain.
+    url: ""
+    cover_image: ""
+  - title: Piranesi
+    author: Susanna Clarke
+    category: Fiction
+    status: Queue
+    note: A quiet labyrinth of halls, tides, and journals waiting on the bedside stack.
+    url: ""
+    cover_image: ""
+
+# Elastic placeholder blocks displayed below the Reading List.
+extra_blocks: []

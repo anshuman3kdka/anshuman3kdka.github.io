@@ -1,24 +1,29 @@
+# Global site identity, navigation, links, analytics, and reusable UI wording.
+# Everything here is editable in Sveltia CMS (/admin/).
 site_title: Anshuman3kdka
-site_tagline: I write essays, fiction, and poetry. Usually about literature,
+site_description: Essays, fiction, poetry, visuals, and projects built between lectures by Anshuman Pandey.
+site_tagline: >-
+  I write essays, fiction, and poetry. Usually about literature,
   occasionally about why most of it fails. Currently a student, open to work
   that doesn't require me to use the word 'synergy.'
-brand_url: https://www.anshuman3kdka.in
-search_placeholder: Search essays, prose, projects, achievements, and certificates
-featured_cards_eyebrow: Featured Cards
-featured_cards_title: Things that got finished
-featured_cards_subtitle: Visit my latest works
-content_eyebrow_font_size: 0.72rem
+brand_url: /
+availability_status: Open to curious work
+search_placeholder: Search essays, poetry, prose, projects, visuals, achievements, and certificates
+social_image: /assets/uploads/img-20260218-133159763-1-1.webp
+
 footer_heading: Leave a review :)
 footer_review_url: https://tally.so/r/rjlA4v
+footer_review_cta: Write a review
+footer_contact_cta: Get in touch
+footer_contact_url: /contact/
+footer_location_prefix: Based in
+footer_copyright_prefix: "© 2026"
 footer_note: Built between lectures
+
 contact_email: thisisanshumanp@gmail.com
 location: Delhi, India
+
 content_sections:
-  - name: essays
-    label: Essays
-    slug: essays
-    enabled: true
-    show_in_header: true
   - name: creative
     label: Creative
     slug: creative
@@ -29,6 +34,11 @@ content_sections:
     slug: projects
     enabled: true
     show_in_header: true
+  - name: visuals
+    label: Visuals
+    slug: visuals
+    enabled: true
+    show_in_header: false
   - name: achievements
     label: Achievements
     slug: achievements
@@ -39,6 +49,102 @@ content_sections:
     slug: certificates
     enabled: true
     show_in_header: true
+  - name: reading
+    label: Reading
+    slug: reading
+    enabled: true
+    show_in_header: true
+  - name: essays
+    label: Essays
+    slug: essays
+    enabled: true
+    show_in_header: false
+
+# Floating bottom dock items (add, remove, rename, or reorder anytime in CMS).
+# icon options: home, pen, code, award, book, user, film, image, layers, globe, file
+dock_items:
+  - label: Home
+    url: /
+    icon: home
+    match: /
+  - label: Creative
+    url: /creative/
+    icon: pen
+    match: /creative/,/poetry/,/prose/,/essays/
+  - label: Projects
+    url: /projects/
+    icon: code
+    match: /projects/,/visuals/
+  - label: Milestones
+    url: /achievements/
+    icon: award
+    match: /achievements/,/certificates/
+  - label: Reading
+    url: /reading/
+    icon: book
+    match: /reading/
+  - label: About
+    url: /about/
+    icon: user
+    match: /about/,/resume/,/contact/
+
+# Command Palette (⌘K) quick-jump links.
+palette_links:
+  - label: Home
+    meta: Dashboard
+    url: /
+  - label: Creative
+    meta: Poetry · Prose · Essays
+    url: /creative/
+  - label: Poetry
+    meta: Shelf
+    url: /poetry/
+  - label: Prose
+    meta: Shelf
+    url: /prose/
+  - label: Essays
+    meta: Shelf
+    url: /essays/
+  - label: Projects
+    meta: Builds
+    url: /projects/
+  - label: Visuals
+    meta: Videos & Images
+    url: /visuals/
+  - label: Achievements
+    meta: Milestones
+    url: /achievements/
+  - label: Certificates
+    meta: Credentials
+    url: /certificates/
+  - label: Reading List
+    meta: Influences
+    url: /reading/
+  - label: About
+    meta: Bio
+    url: /about/
+  - label: Resume
+    meta: CV
+    url: /resume/
+  - label: Contact
+    meta: Write to me
+    url: /contact/
+
+# Small UI labels used across templates.
+ui_labels:
+  search_button: Search
+  random_read: Random Read
+  random_read_meta: Roll the dice
+  roll_dice: Roll the Dice
+  copy_link: Copy link
+  previous: Previous
+  next: Next
+  home: Home
+  all_prefix: All
+  theme_to_light: Switch to Daylight Vellum
+  theme_to_dark: Switch to Nocturne
+  audio_label: Ambient audio settings
+
 utility_links:
   - label: Search
     url: /search/
@@ -46,9 +152,13 @@ utility_links:
     url: /about/
   - label: Resume
     url: /resume/
+  - label: Contact
+    url: /contact/
+
 social_links:
   - label: LinkedIn
     url: https://www.linkedin.com/in/anshuman-pandey-b33362378
+
 analytics:
   enabled: true
   provider: umami

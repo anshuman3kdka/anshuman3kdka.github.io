@@ -1,4 +1,6 @@
 node_modules/
-
 vendor/bundle/
+.bundle/
+.jekyll-cache/
+.sass-cache/
 _site/

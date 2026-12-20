@@ -1,0 +1,148 @@
+{%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+{%- assign card_style = include.card_style | default: page.card_style | default: 'row' -%}
+{%- assign show_filters = include.show_filters -%}
+{%- if show_filters == nil -%}
+  {%- assign show_filters = page.show_filters -%}
+{%- endif -%}
+
+{%- assign raw_cats = include.categories | default: page.section_categories -%}
+{%- assign cats = '' | split: '' -%}
+{%- if raw_cats -%}
+  {%- if raw_cats.first -%}
+    {%- assign cats = raw_cats -%}
+  {%- else -%}
+    {%- assign cats = raw_cats | append: '' | split: ',' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign url_parts = page.url | split: '/' -%}
+  {%- assign inferred_cat = '' -%}
+  {%- for part in url_parts -%}
+    {%- if part != '' and inferred_cat == '' -%}
+      {%- assign inferred_cat = part -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if inferred_cat != '' -%}
+    {%- assign cats = inferred_cat | split: ',' -%}
+  {%- endif -%}
+{%- endif -%}
+
+{%- assign featured_keys = '' | split: '' -%}
+{%- assign regular_keys = '' | split: '' -%}
+{%- assign valid_items = '' | split: '' -%}
+
+{%- for p in site.pages -%}
+  {%- if p.name == 'index.md' -%}{%- continue -%}{%- endif -%}
+  {%- assign p_draft = p.draft | append: '' | downcase -%}
+  {%- if p.draft == true or p_draft == 'true' -%}{%- continue -%}{%- endif -%}
+
+  {%- assign matched_cat = '' -%}
+  {%- for cat in cats -%}
+    {%- assign c_clean = cat | strip | downcase -%}
+    {%- assign c_prefix = c_clean | append: '/' -%}
+    {%- if p.path contains c_prefix -%}
+      {%- assign path_head = p.path | slice: 0, c_prefix.size | downcase -%}
+      {%- if path_head == c_prefix -%}
+        {%- assign matched_cat = c_clean -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if matched_cat == '' -%}{%- continue -%}{%- endif -%}
+
+  {%- assign p_raw_date = p.publish_date | default: p.date -%}
+  {%- assign p_ts = 0 -%}
+  {%- if p_raw_date and p_raw_date != '' -%}
+    {%- assign p_ts = p_raw_date | date: '%s' | plus: 0 -%}
+    {%- if p_ts > now_ts -%}{%- continue -%}{%- endif -%}
+  {%- endif -%}
+
+  {%- assign valid_items = valid_items | push: p -%}
+  {%- assign ts_padded = p_ts | prepend: '0000000000' | slice: -10, 10 -%}
+
+  {%- if p.featured == true -%}
+    {%- assign rank_num = p.featured_rank | default: 999 | plus: 0 -%}
+    {%- assign rank_padded = rank_num | prepend: '00000' | slice: -5, 5 -%}
+    {%- assign inv_ts = 9999999999 | minus: p_ts -%}
+    {%- assign inv_ts_padded = inv_ts | prepend: '0000000000' | slice: -10, 10 -%}
+    {%- assign f_key = rank_padded | append: '|' | append: inv_ts_padded | append: '|' | append: p.url -%}
+    {%- assign featured_keys = featured_keys | push: f_key -%}
+  {%- else -%}
+    {%- assign r_key = ts_padded | append: '|' | append: p.url -%}
+    {%- assign regular_keys = regular_keys | push: r_key -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign featured_keys = featured_keys | sort -%}
+{%- assign regular_keys = regular_keys | sort | reverse -%}
+{%- assign ordered_keys = featured_keys | concat: regular_keys -%}
+{%- assign total_count = ordered_keys.size -%}
+
+{%- assign container_class = 'piece-list' -%}
+{%- if card_style == 'project' -%}
+  {%- assign container_class = 'project-grid' -%}
+{%- elsif card_style == 'milestone' -%}
+  {%- assign container_class = 'milestone-list' -%}
+{%- elsif card_style == 'cert' -%}
+  {%- assign container_class = 'cert-grid' -%}
+{%- endif -%}
+
+<section class="bento-section" aria-label="{{ page.title | default: 'Archive' | escape }} entries">
+  <div class="filter-bar" {% if show_filters and cats.size > 1 %}data-filter-group{% endif %}>
+    {%- if show_filters and cats.size > 1 -%}
+      <div class="filter-chips" role="group" aria-label="Filter by category">
+        <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
+        {%- for cat in cats -%}
+          {%- assign c_clean = cat | strip | downcase -%}
+          {%- assign c_count = 0 -%}
+          {%- for p in valid_items -%}
+            {%- assign c_prefix = c_clean | append: '/' -%}
+            {%- assign path_head = p.path | slice: 0, c_prefix.size | downcase -%}
+            {%- if path_head == c_prefix -%}
+              {%- assign c_count = c_count | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <button type="button" class="filter-chip" data-filter="{{ c_clean | escape }}" aria-pressed="false">
+            {{ c_clean | capitalize | escape }} ({{ c_count }})
+          </button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <p class="filter-count" data-filter-count aria-live="polite">
+      {{ total_count }} {% if total_count == 1 %}piece{% else %}pieces{% endif %}
+    </p>
+  </div>
+
+  {%- if total_count > 0 -%}
+    <div class="{{ container_class }}">
+      {%- for key in ordered_keys -%}
+        {%- assign key_parts = key | split: '|' -%}
+        {%- assign target_url = key_parts | last -%}
+        {%- assign matched_item = valid_items | where: 'url', target_url | first -%}
+        {%- if matched_item -%}
+          {%- assign item_cat = '' -%}
+          {%- for cat in cats -%}
+            {%- assign c_clean = cat | strip | downcase -%}
+            {%- assign c_prefix = c_clean | append: '/' -%}
+            {%- assign path_head = matched_item.path | slice: 0, c_prefix.size | downcase -%}
+            {%- if path_head == c_prefix -%}
+              {%- assign item_cat = c_clean -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {% include piece-card.html item=matched_item category=item_cat style=card_style %}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="empty-state bento-tile">
+      <h2 class="tile-title">The desk is quiet here.</h2>
+      <p class="tile-body">Nothing is published in this shelf yet. Try another room or roll the dice.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--sm" href="{{ '/creative/' | relative_url }}">Browse Creative</a>
+        <a class="btn btn--ghost btn--sm" href="{{ '/' | relative_url }}">Back Home</a>
+      </div>
+    </div>
+  {%- endif -%}
+</section>

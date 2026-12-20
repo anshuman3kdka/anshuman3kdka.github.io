@@ -1,10 +1,54 @@
+url: "https://www.anshuman3kdka.in"
+permalink: pretty
+
 defaults:
   - scope:
       path: ""
     values:
       layout: default
-collections_dir: "."
-url: "https://www.anshuman3kdka.in"
-plugins:
-  - jekyll-sitemap
-permalink: pretty
+  - scope:
+      path: "poetry"
+    values:
+      layout: piece
+  - scope:
+      path: "prose"
+    values:
+      layout: piece
+  - scope:
+      path: "essays"
+    values:
+      layout: piece
+  - scope:
+      path: "projects"
+    values:
+      layout: piece
+  - scope:
+      path: "achievements"
+    values:
+      layout: piece
+  - scope:
+      path: "certificates"
+    values:
+      layout: piece
+  - scope:
+      path: "visuals"
+    values:
+      layout: piece
+  - scope:
+      path: "custom"
+    values:
+      layout: piece
+
+exclude:
+  - node_modules
+  - vendor
+  - scripts
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - .pages.yml
+  - .bundle
+  - README.md
+  - implementation_plan.md
+  - admin/README.md

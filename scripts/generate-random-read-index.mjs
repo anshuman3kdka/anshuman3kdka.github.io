@@ -4,7 +4,19 @@ import yaml from 'js-yaml';
 
 const root = process.cwd();
 const contentExtensions = new Set(['.md', '.html']);
-const ignoredDirs = new Set(['.git', 'node_modules', '.jekyll-cache', 'assets', 'scripts']);
+const ignoredDirs = new Set([
+  '.git',
+  '.bundle',
+  '.jekyll-cache',
+  '.sass-cache',
+  'node_modules',
+  'vendor',
+  '_site',
+  'assets',
+  'scripts',
+  'admin',
+]);
+
 const defaultTopLevel = ['poetry', 'prose', 'essays'];
 const siteDataRaw = await fs.readFile(path.join(root, '_data', 'site.yml'), 'utf8');
 const siteData = yaml.load(siteDataRaw) || {};
@@ -34,7 +46,7 @@ const walk = async (dir) => {
   return files;
 };
 
-const extractFrontMatter = async (text) => {
+const extractFrontMatter = (text) => {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!match) return { data: {}, body: text };
 
@@ -47,10 +59,18 @@ const extractFrontMatter = async (text) => {
   }
 };
 
-const toIsoString = (value) => {
+const toIsoDate = (value) => {
   if (!value) return null;
-  const date = new Date(value instanceof Date ? value : String(value));
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+  if (value instanceof Date) {
+    if (Number.isNaN(value.getTime())) return null;
+    return value.toISOString().slice(0, 10);
+  }
+  const raw = String(value).trim();
+  if (!raw) return null;
+  const ymd = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (ymd) return ymd[1];
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
 };
 
 const categoryFromPath = (relativePath) => relativePath.split('/')[0];
@@ -64,21 +84,15 @@ const toUrl = (relativePath, frontMatterData) => {
 
   const parsed = path.parse(relativePath);
   const ext = parsed.ext.toLowerCase();
+  const dirPart = parsed.dir ? `${parsed.dir}/` : '';
 
   if (ext === '.html') {
-    if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-    return `/${parsed.dir}/${parsed.base}`.replace(/\/+/g, '/').replace(/\/\//g, '/');
+    if (parsed.name === 'index') return `/${dirPart}`.replace(/\/+/g, '/');
+    return `/${dirPart}${parsed.base}`.replace(/\/+/g, '/');
   }
 
-  // Jekyll 'pretty' permalinks render non-index Markdown pages to "filename/index.html"
-  // Keep clean folder-style URLs.
-  if (ext === '.md') {
-    if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-    return `/${parsed.dir}/${parsed.name}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-  }
-
-  if (parsed.name === 'index') return `/${parsed.dir}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
-  return `/${parsed.dir}/${parsed.name}/`.replace(/\/+/g, '/').replace(/\/\//g, '/');
+  if (parsed.name === 'index') return `/${dirPart}`.replace(/\/+/g, '/');
+  return `/${dirPart}${parsed.name}/`.replace(/\/+/g, '/');
 };
 
 const extractTitle = (body, frontMatterData, fallback) => {
@@ -87,12 +101,37 @@ const extractTitle = (body, frontMatterData, fallback) => {
   return headingMatch ? headingMatch[1].trim() : fallback;
 };
 
+const stripMarkdown = (value) => String(value || '')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/`([^`]+)`/g, '$1')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/^#{1,6}\s+/gm, '')
+  .replace(/^\s{0,3}>\s?/gm, '')
+  .replace(/^\s{0,3}[-*+]\s+/gm, '')
+  .replace(/^\s{0,3}(?:---|\*\*\*|___)\s*$/gm, ' ')
+  .replace(/\s+[-–—]{1,3}\s+/g, ' ')
+  .replace(/[*_~]+/g, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+const extractExcerpt = (body, frontMatterData) => {
+  const manual = String(frontMatterData.description || frontMatterData.summary || '').trim();
+  if (manual) return manual.slice(0, 180);
+  const plain = stripMarkdown(body);
+  if (!plain) return '';
+  if (plain.length <= 165) return plain;
+  return `${plain.slice(0, 162).replace(/\s+\S*$/, '').trim()}…`;
+};
+
 const isDraftedOff = (frontMatterData) => String(frontMatterData.draft ?? '').trim().toLowerCase() === 'true';
 
 const isScheduledForFuture = (frontMatterData) => {
-  if (!frontMatterData.publish_date) return false;
+  const rawDate = frontMatterData.publish_date || frontMatterData.date;
+  if (!rawDate) return false;
 
-  const publishDate = new Date(frontMatterData.publish_date instanceof Date ? frontMatterData.publish_date : String(frontMatterData.publish_date));
+  const publishDate = new Date(rawDate instanceof Date ? rawDate : String(rawDate));
   if (Number.isNaN(publishDate.getTime())) return false;
 
   return publishDate.getTime() > Date.now();
@@ -101,26 +140,33 @@ const isScheduledForFuture = (frontMatterData) => {
 const main = async () => {
   const allFiles = await walk(root);
 
-  // ⚡ Bolt: parallelized file parsing for faster build times
   const processFile = async (file) => {
     const rel = path.relative(root, file).replace(/\\/g, '/');
+    const baseName = path.basename(rel).toLowerCase();
     const top = rel.split('/')[0];
+
     if (!allowedTopLevel.has(top)) return null;
+    // Never include listing index pages in random reads
+    if (baseName === 'index.md' || baseName === 'index.html') return null;
 
     const raw = await fs.readFile(file, 'utf8');
-    const { data: frontMatterData, body } = await extractFrontMatter(raw);
+    const { data: frontMatterData, body } = extractFrontMatter(raw);
     if (frontMatterData.search === false || String(frontMatterData.search).toLowerCase() === 'false') return null;
     if (isDraftedOff(frontMatterData) || isScheduledForFuture(frontMatterData)) return null;
 
     const category = String(frontMatterData.category || categoryFromPath(rel)).trim();
     const url = toUrl(rel, frontMatterData);
+    const date = toIsoDate(frontMatterData.publish_date || frontMatterData.date);
 
     return {
       title: extractTitle(body, frontMatterData, rel),
       url,
       category,
-      eyebrow: typeof frontMatterData.eyebrow === 'string' ? frontMatterData.eyebrow.trim() : category,
-      date: toIsoString(frontMatterData.date),
+      eyebrow: typeof frontMatterData.eyebrow === 'string' && frontMatterData.eyebrow.trim()
+        ? frontMatterData.eyebrow.trim()
+        : category,
+      excerpt: extractExcerpt(body, frontMatterData),
+      date,
     };
   };
 
