@@ -328,7 +328,7 @@ collections:
       - { name: description, label: SEO Description, widget: text, required: false }
       - { name: og_image, label: Open Graph Image (optional), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: image, label: Poster / Cover Image, widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
-      - { name: video_url, label: Primary Video / Embed URL (Bunny / Vimeo / Cloudflare Stream / YouTube), widget: string, required: false }
+      - { name: video_url, label: "Primary Video / Embed URL (YouTube Unlisted / Shorts recommended, or Vimeo / Bunny / Cloudflare)", widget: string, required: false }
       - { name: video_thumbnail, label: Video Thumbnail URL (for VideoObject), widget: image, media_folder: /assets/uploads/images, public_folder: /assets/uploads/images, required: false }
       - { name: video_duration, label: Video Duration (ISO 8601, e.g. PT45S or PT2M10S), widget: string, required: false }
       - { name: upload_date, label: Video Upload Date (YYYY-MM-DD), widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }

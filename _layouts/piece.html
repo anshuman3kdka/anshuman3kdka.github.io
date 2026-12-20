@@ -214,15 +214,21 @@ layout: default
       {%- if page.video_url and page.video_url != '' -%}
         {%- assign v_raw = page.video_url | strip -%}
         {%- assign v_is_embed = false -%}
+        {%- assign v_ratio = '16x9' -%}
         {%- assign v_embed_src = v_raw -%}
         {%- if v_raw contains 'youtube.com/watch?v=' -%}
           {%- assign v_is_embed = true -%}
           {%- assign yt_id = v_raw | split: 'v=' | last | split: '&' | first -%}
-          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
         {%- elsif v_raw contains 'youtu.be/' -%}
           {%- assign v_is_embed = true -%}
           {%- assign yt_id = v_raw | split: 'youtu.be/' | last | split: '?' | first | split: '/' | first -%}
-          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
+        {%- elsif v_raw contains 'youtube.com/shorts/' -%}
+          {%- assign v_is_embed = true -%}
+          {%- assign v_ratio = '9x16' -%}
+          {%- assign yt_id = v_raw | split: '/shorts/' | last | split: '?' | first | split: '/' | first -%}
+          {%- assign v_embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
         {%- elsif v_raw contains 'vimeo.com/' -%}
           {%- assign v_is_embed = true -%}
           {%- assign vm_id = v_raw | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
@@ -230,7 +236,7 @@ layout: default
         {%- endif -%}
         <figure class="cms-block cms-block--video is-wide video-guard" oncontextmenu="return false;">
           {%- if v_is_embed -%}
-            <div class="cms-embed-frame ratio-16x9">
+            <div class="cms-embed-frame ratio-{{ v_ratio }}">
               <iframe src="{{ v_embed_src | escape }}" title="{{ page.title | escape }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           {%- else -%}

@@ -66,13 +66,13 @@
           {%- assign embed_src = raw_embed -%}
           {%- if raw_embed contains 'youtube.com/watch?v=' -%}
             {%- assign yt_id = raw_embed | split: 'v=' | last | split: '&' | first -%}
-            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
           {%- elsif raw_embed contains 'youtu.be/' -%}
             {%- assign yt_id = raw_embed | split: 'youtu.be/' | last | split: '?' | first | split: '/' | first -%}
-            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
           {%- elsif raw_embed contains 'youtube.com/shorts/' -%}
             {%- assign yt_id = raw_embed | split: '/shorts/' | last | split: '?' | first | split: '/' | first -%}
-            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id -%}
+            {%- assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1&playsinline=1' -%}
           {%- elsif raw_embed contains 'vimeo.com/' -%}
             {%- assign vm_id = raw_embed | split: 'vimeo.com/' | last | split: '?' | first | split: '/' | first -%}
             {%- assign embed_src = 'https://player.vimeo.com/video/' | append: vm_id -%}
