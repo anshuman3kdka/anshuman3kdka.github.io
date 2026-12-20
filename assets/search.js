@@ -1,6 +1,6 @@
-import { createSearchDataLoader } from './search-data-loader.js';
-import { rankSearchResults, normalizeText } from './search-ranker.js';
-import { renderSearchState, formatSearchDate, escapeHtml } from './search-renderer.js';
+import { createSearchDataLoader } from './search-data-loader.js?v=20261220';
+import { rankSearchResults, normalizeText } from './search-ranker.js?v=20261220';
+import { renderSearchState, formatSearchDate, escapeHtml } from './search-renderer.js?v=20261220';
 
 const MIN_QUERY_LENGTH = 2;
 const MAX_RESULTS = 20;
