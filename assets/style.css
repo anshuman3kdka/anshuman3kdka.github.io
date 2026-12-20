@@ -2876,14 +2876,33 @@ mark {
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   border: 1px solid var(--dock-border);
   box-shadow: var(--shadow-dock);
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: hidden;
   transition: background-color var(--dur-theme) var(--ease-silk),
               border-color var(--dur-theme) var(--ease-silk);
 }
 
-.floating-dock::-webkit-scrollbar {
+.dock-scroll {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-inline-end: 6px;
+}
+
+.dock-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.dock-pinned {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
 }
 
 .dock-item {

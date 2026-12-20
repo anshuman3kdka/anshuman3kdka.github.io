@@ -67,32 +67,49 @@ content_sections:
     show_in_header: false
 
 # Floating bottom dock items (add, remove, rename, or reorder anytime in CMS).
+# Set pinned: true to keep an item fixed on the right; other items scroll horizontally.
 # icon options: home, pen, code, award, book, user, film, image, layers, globe, file
 dock_items:
   - label: Home
     url: /
     icon: home
     match: /
+    pinned: false
   - label: Video Editing
     url: /video-editing/
     icon: film
     match: /video-editing/,/visuals/
+    pinned: false
   - label: Creative
     url: /creative/
     icon: pen
     match: /creative/,/poetry/,/prose/,/essays/
+    pinned: false
   - label: Projects
     url: /projects/
     icon: code
     match: /projects/
+    pinned: false
+  - label: Milestones
+    url: /achievements/
+    icon: award
+    match: /achievements/,/certificates/
+    pinned: false
+  - label: Reading
+    url: /reading/
+    icon: book
+    match: /reading/
+    pinned: false
   - label: About
     url: /about/
     icon: user
-    match: /about/,/resume/,/achievements/,/certificates/,/reading/
+    match: /about/,/resume/
+    pinned: true
   - label: Contact
     url: /contact/
     icon: file
     match: /contact/
+    pinned: true
 
 # Command Palette (⌘K) quick-jump links.
 palette_links:

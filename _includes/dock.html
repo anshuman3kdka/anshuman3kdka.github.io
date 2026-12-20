@@ -1,37 +1,73 @@
 {%- assign current_url = page.url | default: '/' -%}
 {%- assign dock_items = site.data.site.dock_items -%}
 <nav class="floating-dock" aria-label="Floating navigation dock">
-  {%- if dock_items and dock_items.size > 0 -%}
-    {%- for item in dock_items -%}
-      {%- assign d_url = item.url | default: '/' | strip -%}
-      {%- assign d_ext = false -%}
-      {%- if d_url contains '://' -%}{%- assign d_ext = true -%}{%- endif -%}
-      {%- assign d_active = false -%}
-      {%- assign match_raw = item.match | default: d_url -%}
-      {%- assign match_parts = match_raw | split: ',' -%}
-      {%- for m in match_parts -%}
-        {%- assign m_clean = m | strip -%}
-        {%- if m_clean == '/' -%}
-          {%- if current_url == '/' or current_url == '/index.html' -%}{%- assign d_active = true -%}{%- endif -%}
-        {%- elsif m_clean != '' and current_url contains m_clean -%}
-          {%- assign d_active = true -%}
+  <div class="dock-scroll" aria-label="Sections">
+    {%- if dock_items and dock_items.size > 0 -%}
+      {%- for item in dock_items -%}
+        {%- assign is_pinned = false -%}
+        {%- if item.pinned == true or item.pinned == 'true' -%}{%- assign is_pinned = true -%}{%- endif -%}
+        {%- unless is_pinned -%}
+          {%- assign d_url = item.url | default: '/' | strip -%}
+          {%- assign d_ext = false -%}
+          {%- if d_url contains '://' -%}{%- assign d_ext = true -%}{%- endif -%}
+          {%- assign d_active = false -%}
+          {%- assign match_raw = item.match | default: d_url -%}
+          {%- assign match_parts = match_raw | split: ',' -%}
+          {%- for m in match_parts -%}
+            {%- assign m_clean = m | strip -%}
+            {%- if m_clean == '/' -%}
+              {%- if current_url == '/' or current_url == '/index.html' -%}{%- assign d_active = true -%}{%- endif -%}
+            {%- elsif m_clean != '' and current_url contains m_clean -%}
+              {%- assign d_active = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a class="dock-item{% if d_active %} is-active{% endif %}" href="{% if d_ext %}{{ d_url | escape }}{% else %}{{ d_url | relative_url | escape }}{% endif %}"{% if d_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if d_active %} aria-current="page"{% endif %}>
+            {% include icons.html name=item.icon size=16 %}
+            <span>{{ item.label | escape }}</span>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <span class="dock-divider" aria-hidden="true"></span>
+
+  <div class="dock-pinned">
+    {%- if dock_items and dock_items.size > 0 -%}
+      {%- for item in dock_items -%}
+        {%- assign is_pinned = false -%}
+        {%- if item.pinned == true or item.pinned == 'true' -%}{%- assign is_pinned = true -%}{%- endif -%}
+        {%- if is_pinned -%}
+          {%- assign d_url = item.url | default: '/' | strip -%}
+          {%- assign d_ext = false -%}
+          {%- if d_url contains '://' -%}{%- assign d_ext = true -%}{%- endif -%}
+          {%- assign d_active = false -%}
+          {%- assign match_raw = item.match | default: d_url -%}
+          {%- assign match_parts = match_raw | split: ',' -%}
+          {%- for m in match_parts -%}
+            {%- assign m_clean = m | strip -%}
+            {%- if m_clean == '/' -%}
+              {%- if current_url == '/' or current_url == '/index.html' -%}{%- assign d_active = true -%}{%- endif -%}
+            {%- elsif m_clean != '' and current_url contains m_clean -%}
+              {%- assign d_active = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a class="dock-item{% if d_active %} is-active{% endif %}" href="{% if d_ext %}{{ d_url | escape }}{% else %}{{ d_url | relative_url | escape }}{% endif %}"{% if d_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if d_active %} aria-current="page"{% endif %}>
+            {% include icons.html name=item.icon size=16 %}
+            <span>{{ item.label | escape }}</span>
+          </a>
         {%- endif -%}
       {%- endfor -%}
-      <a class="dock-item{% if d_active %} is-active{% endif %}" href="{% if d_ext %}{{ d_url | escape }}{% else %}{{ d_url | relative_url | escape }}{% endif %}"{% if d_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if d_active %} aria-current="page"{% endif %}>
-        {% include icons.html name=item.icon size=16 %}
-        <span>{{ item.label | escape }}</span>
-      </a>
-    {%- endfor -%}
-  {%- endif -%}
-  <span class="dock-divider" aria-hidden="true"></span>
-  <button
-    type="button"
-    class="dock-item dock-search"
-    data-open-palette
-    aria-haspopup="dialog"
-    aria-controls="command-palette"
-    aria-label="{{ site.data.site.ui_labels.search_button | default: 'Search' | escape }} archive">
-    {% include icons.html name='search' size=16 %}
-    <span class="palette-kbd" aria-hidden="true">⌘K</span>
-  </button>
+    {%- endif -%}
+    <button
+      type="button"
+      class="dock-item dock-search"
+      data-open-palette
+      aria-haspopup="dialog"
+      aria-controls="command-palette"
+      aria-label="{{ site.data.site.ui_labels.search_button | default: 'Search' | escape }} archive">
+      {% include icons.html name='search' size=16 %}
+      <span class="palette-kbd" aria-hidden="true">⌘K</span>
+    </button>
+  </div>
 </nav>
