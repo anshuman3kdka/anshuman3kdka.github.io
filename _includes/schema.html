@@ -144,7 +144,7 @@
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": {{ s_base | append: '/search/?q={search_term_string}' | jsonify }}
+          "urlTemplate": "{{ s_base }}/search/?q={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }{% endif %}
